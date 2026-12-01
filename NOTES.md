@@ -6,7 +6,7 @@ Then open http://localhost:3000
 
 ## What is done
 - The app is named Thunderfrog.
-- Normal AI replies play the first 2 seconds of a frog croak when they finish. The 988 safety reply stays silent.
+- Normal AI replies play the first 1 second of a frog croak when they finish. The 988 safety reply stays silent.
 - The user can get an honest second opinion on an idea in its own mode.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
