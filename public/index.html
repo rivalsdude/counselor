@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thunderfrog — a second opinion that disagrees</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./thunderfrog-64.png">
+  <link rel="apple-touch-icon" href="./thunderfrog-192.png">
   <style>
     :root {
       color-scheme: light;
@@ -102,11 +104,17 @@
       flex: none;
       display: grid;
       place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--midnight-violet);
-      color: var(--pearl-beige);
-      font-size: 24px;
-      font-weight: 800;
+      background: #fffdf5;
+    }
+
+    .mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
     }
 
     .brand h1 {
@@ -370,6 +378,14 @@
       font-weight: 800;
     }
 
+    .head-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
     .status-dot {
       position: absolute;
       right: -2px;
@@ -557,6 +573,13 @@
     .message-row.assistant .avatar {
       background: var(--pearl-beige);
       color: var(--midnight-violet);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
     }
 
     .message-row.user .avatar {
@@ -977,7 +1000,9 @@
     <aside id="sidebar" class="sidebar" aria-label="Conversation history">
       <div class="sidebar-top">
         <div class="brand">
-          <div class="mark" aria-hidden="true">T</div>
+          <div class="mark" aria-hidden="true">
+            <img src="./thunderfrog-logo.png" alt="">
+          </div>
           <div>
             <h1>Thunderfrog</h1>
             <p>Second opinion, not a yes-machine.</p>
@@ -1017,7 +1042,7 @@
         >☰</button>
 
         <div class="head-avatar" aria-hidden="true">
-          T
+          <img src="./thunderfrog-logo.png" alt="">
           <span class="status-dot"></span>
         </div>
 
@@ -1427,6 +1452,13 @@
       });
     }
 
+    function frogAvatarImage() {
+      const image = document.createElement('img');
+      image.src = './thunderfrog-logo.png';
+      image.alt = '';
+      return image;
+    }
+
     function messageNode(message) {
       const row = document.createElement('article');
       row.className = `message-row ${message.role}`;
@@ -1434,7 +1466,8 @@
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = message.role === 'user' ? 'Y' : 'T';
+      if (message.role === 'user') avatar.textContent = 'Y';
+      else avatar.append(frogAvatarImage());
 
       const body = document.createElement('div');
       body.className = 'message-body';
@@ -1478,7 +1511,7 @@
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = 'T';
+      avatar.append(frogAvatarImage());
 
       const body = document.createElement('div');
       body.className = 'message-body';

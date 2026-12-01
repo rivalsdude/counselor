@@ -6,6 +6,7 @@ Then open http://localhost:3000
 
 ## What is done
 - The app is named Thunderfrog.
+- The Thunderfrog logo is a green frog with a lightning bolt. It shows in the sidebar, chat header, AI avatars, and browser tab icon.
 - Normal AI replies play the first 0.5 seconds of a frog croak when they finish. The 988 safety reply stays silent.
 - The frog sound has a volume button (100%, 75%, 50%, 25%) and a Sound on/off button. Settings save on this computer.
 - The user can get an honest second opinion on an idea in its own mode.
