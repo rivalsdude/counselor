@@ -4,7 +4,9 @@
 Command: `./start.sh`
 Then open http://localhost:3000
 
-## What is done (Version 1)
+## What is done
+- The user can get an honest second opinion on an idea in its own mode.
+- The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
 - MVP 2: the user can ask the AI to challenge their assumptions about a plan.
 - MVP 3: the user can ask for potential risks related to an idea.
@@ -23,7 +25,6 @@ Then open http://localhost:3000
 - After each save point, push it to GitHub.
 
 ## Maybe Later
-- The user can get a second opinion on their ideas from the AI.
 - The user can explore alternative solutions suggested by the AI.
 - The user can find examples of similar situations to guide their planning.
 - The user can ask the AI to clarify confusing points about their plan.

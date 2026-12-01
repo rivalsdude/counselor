@@ -470,6 +470,10 @@
       margin-top: 22px;
     }
 
+    .starter:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .starter {
       padding: 12px 14px;
       text-align: left;
@@ -985,6 +989,7 @@
       <footer class="composer-wrap">
         <div class="mode-row" role="group" aria-label="Choose what Counselor should do">
           <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true">Pros &amp; cons</button>
+          <button type="button" class="mode-chip" data-mode="second-opinion" aria-pressed="false">Second opinion</button>
           <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false">Challenge my assumptions</button>
           <button type="button" class="mode-chip" data-mode="risks" aria-pressed="false">Risks</button>
           <button type="button" class="mode-chip" data-mode="question" aria-pressed="false">Ask a question</button>
@@ -1026,6 +1031,10 @@
         label: 'Pros & cons',
         placeholder: 'Describe an idea and I’ll give you both sides…',
       },
+      'second-opinion': {
+        label: 'Second opinion',
+        placeholder: 'Describe your idea and I’ll give you an honest second opinion…',
+      },
       challenge: {
         label: 'Challenge my assumptions',
         placeholder: 'Describe your plan and what you’re assuming will happen…',
@@ -1045,6 +1054,11 @@
         mode: 'pros-cons',
         label: 'Test an idea',
         prompt: 'I want to start a weekend dog-walking service in my neighborhood.',
+      },
+      {
+        mode: 'second-opinion',
+        label: 'Get a second opinion',
+        prompt: 'I want to spend my savings on a used camera to start a photo business.',
       },
       {
         mode: 'challenge',
@@ -1410,7 +1424,7 @@
 
       const copy = document.createElement('p');
       copy.textContent =
-        'Describe an idea or ask a question. Counselor will show both sides, challenge weak spots, and name the risks before you commit.';
+        'Describe an idea or ask a question. Counselor will give you an honest second opinion, show both sides, challenge weak spots, and name the risks before you commit.';
 
       const starters = document.createElement('div');
       starters.className = 'starters';

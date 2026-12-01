@@ -114,6 +114,31 @@ test('uses the challenge instructions for challenge mode', async () => {
   await close(openai.server);
 });
 
+test('uses the second opinion instructions and answer format', async () => {
+  let captured;
+  const openai = await listen(async (req, res) => {
+    captured = await readJson(req);
+    json(res, 200, { choices: [{ message: { content: 'Here is my second opinion.' } }] });
+  });
+
+  process.env.OPENAI_BASE_URL = openai.url;
+  const { askAI } = require('../lib/ask-ai');
+
+  const answer = await askAI({
+    mode: 'second-opinion',
+    message: 'I want to spend my savings on a used camera to start a photo business.',
+  });
+
+  assert.equal(answer, 'Here is my second opinion.');
+  assert.match(captured.messages[0].content, /Current task: Give a genuine second opinion/);
+  assert.match(captured.messages[0].content, /whether you agree, partly agree, or disagree/);
+  assert.match(captured.messages[0].content, /what is strong about the idea/);
+  assert.match(captured.messages[0].content, /what you would push back on/);
+  assert.match(captured.messages[0].content, /one thing the user may have missed/);
+  assert.match(captured.messages[0].content, /do not just repeat the idea or agree automatically/);
+  await close(openai.server);
+});
+
 test('includes earlier conversation turns when answering a follow-up', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
