@@ -1097,6 +1097,8 @@
     const composerHint = document.querySelector('#composer-hint');
     const modeChips = [...document.querySelectorAll('.mode-chip')];
     const frogSound = document.querySelector('#frog-sound');
+    const FROG_SOUND_LIMIT_MS = 2000;
+    let frogSoundTimer = null;
 
     const timeFormatter = new Intl.DateTimeFormat(undefined, {
       hour: 'numeric',
@@ -1193,10 +1195,15 @@
 
     function playFrogSound() {
       if (!frogSound) return;
+      window.clearTimeout(frogSoundTimer);
       try {
         frogSound.currentTime = 0;
         const playback = frogSound.play();
         if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+        frogSoundTimer = window.setTimeout(() => {
+          frogSound.pause();
+          frogSound.currentTime = 0;
+        }, FROG_SOUND_LIMIT_MS);
       } catch {
         // The sound is an extra; never let it block the reply.
       }
