@@ -2,6 +2,7 @@
 // Keep the original keys so chats saved before the Thunderfrog rename still open.
 const STORAGE_KEY = 'counselor.conversations.v1';
 const LEGACY_KEY = 'counselor.ideas.v1';
+const SOUND_KEY = 'thunderfrog.sound.v1';
 const MODE_KEYS = new Set(['pros-cons', 'second-opinion', 'challenge', 'risks', 'question']);
 
 const SAMPLE_CONVERSATIONS = [
@@ -315,4 +316,30 @@ export function deleteConversation(id) {
   const conversations = listConversations().filter((conversation) => conversation.id !== id);
   writeStored(conversations);
   return conversations;
+}
+
+export function loadSoundSettings() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SOUND_KEY) || '{}');
+    const volume = Number(parsed.volume);
+    return {
+      enabled: parsed.enabled !== false,
+      volume: Number.isFinite(volume) ? Math.min(1, Math.max(0.25, volume)) : 1,
+    };
+  } catch {
+    return { enabled: true, volume: 1 };
+  }
+}
+
+export function saveSoundSettings({ enabled = true, volume = 1 } = {}) {
+  try {
+    const safeVolume = Math.min(1, Math.max(0.25, Number(volume) || 1));
+    localStorage.setItem(
+      SOUND_KEY,
+      JSON.stringify({ enabled: Boolean(enabled), volume: safeVolume })
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }

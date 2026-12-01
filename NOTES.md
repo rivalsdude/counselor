@@ -7,6 +7,7 @@ Then open http://localhost:3000
 ## What is done
 - The app is named Thunderfrog.
 - Normal AI replies play the first 0.5 seconds of a frog croak when they finish. The 988 safety reply stays silent.
+- The frog sound has a volume button (100%, 75%, 50%, 25%) and a Sound on/off button. Settings save on this computer.
 - The user can get an honest second opinion on an idea in its own mode.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
