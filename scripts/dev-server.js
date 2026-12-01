@@ -76,12 +76,13 @@ const server = http.createServer(async (req, res) => {
 
       const message = String(payload.message || '').trim();
       const mode = String(payload.mode || 'pros-cons');
+      const history = Array.isArray(payload.history) ? payload.history : [];
       if (!message) {
         return sendJson(res, 400, { error: { message: 'Please type an idea or question first.' } });
       }
 
       try {
-        const answer = await askAI({ mode, message });
+        const answer = await askAI({ mode, message, history });
         return sendJson(res, 200, { answer });
       } catch (error) {
         // error.fix is already in the log; the page only sees the message.

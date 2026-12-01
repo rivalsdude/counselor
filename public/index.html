@@ -17,50 +17,78 @@
       --muted: #5c4a66;
       --paper: var(--pearl-beige);
       --card: #fff9e9;
+      --bubble: #fbf5e4;
       --accent: var(--vintage-lavender);
       --accent-dark: var(--midnight-violet);
       --accent-text: #574f7d;
       --accent-soft: #ece9f2;
-      --warm: var(--pacific-blue);
       --line: #c6d6d1;
       --error: #8f2d3f;
       --shadow: 0 18px 50px rgba(51, 30, 56, 0.14);
+
+      --chat-bg: #2a1830;
+      --chat-head: #331e38;
+      --chat-deep: #1c1021;
+      --chat-soft: #3f2a47;
+      --chat-line: rgba(244, 232, 193, 0.16);
+      --chat-muted: #bcafc4;
+      --chat-text: #f4e8c1;
     }
 
     * { box-sizing: border-box; }
 
+    html, body { height: 100%; }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      overflow: hidden;
       background:
         radial-gradient(circle at top left, rgba(160, 193, 185, 0.55), transparent 34rem),
         radial-gradient(circle at bottom right, rgba(112, 105, 147, 0.12), transparent 30rem),
         var(--paper);
       color: var(--ink);
-      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     button, textarea { font: inherit; }
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .app {
-      width: min(1180px, 100%);
+      width: min(1440px, 100%);
+      height: 100dvh;
       margin: 0 auto;
-      padding: 24px;
+      padding: 18px;
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
     }
 
+    /* ---------- Sidebar ---------- */
+
     .sidebar {
-      position: sticky;
-      top: 24px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
     }
+
+    .sidebar-top { padding: 20px 20px 0; }
 
     .brand {
       display: flex;
@@ -71,14 +99,14 @@
     .mark {
       width: 44px;
       height: 44px;
+      flex: none;
+      display: grid;
+      place-items: center;
       border-radius: 14px;
       background: var(--midnight-violet);
       color: var(--pearl-beige);
-      display: grid;
-      place-items: center;
       font-size: 24px;
       font-weight: 800;
-      flex: none;
     }
 
     .brand h1 {
@@ -95,627 +123,1415 @@
       line-height: 1.35;
     }
 
-    .new-idea {
+    .new-chat {
       width: 100%;
-      margin: 20px 0 18px;
+      margin-top: 18px;
       padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       border: 1px dashed var(--ash-grey);
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--card);
-      color: var(--accent-dark);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 750;
       cursor: pointer;
     }
 
-    .new-idea:hover {
+    .new-chat:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
 
-    .saved-head {
+    .new-chat .plus {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .history-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      padding: 22px 20px 8px;
     }
 
-    .saved-head h2 {
+    .history-head h2 {
       margin: 0;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .count {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
     }
 
-    .idea-list {
-      list-style: none;
+    .conversation-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 7px;
-      max-height: 340px;
-      overflow: auto;
+      padding: 0 10px 12px;
+      list-style: none;
     }
 
-    .idea-item {
+    .conversation-item {
       display: flex;
       align-items: stretch;
       gap: 2px;
+      margin-bottom: 4px;
     }
 
-    .idea-button {
+    .conversation-button {
       flex: 1;
       min-width: 0;
+      padding: 10px 12px;
       text-align: left;
-      padding: 10px 11px;
       border: 1px solid transparent;
-      border-radius: 12px;
-      background: #fbf5e4;
+      border-radius: 14px;
+      background: transparent;
       color: var(--ink);
       cursor: pointer;
     }
 
-    .idea-button:hover {
-      border-color: var(--ash-grey);
-    }
+    .conversation-button:hover { background: var(--bubble); }
 
-    .idea-button.selected {
-      border-color: var(--accent);
+    .conversation-button.selected {
       background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
-    .idea-title {
+    .conversation-title {
       display: block;
+      overflow: hidden;
       font-size: 13.5px;
-      font-weight: 650;
+      font-weight: 750;
       line-height: 1.3;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-
-    .idea-meta {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--muted);
       white-space: nowrap;
-      overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .remove {
-      border: 0;
-      background: transparent;
+    .conversation-preview {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
       color: var(--muted);
-      font-size: 19px;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 8px;
-      cursor: pointer;
+      font-size: 11.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
-    .remove:hover {
+    .conversation-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .conversation-mode {
+      max-width: 72%;
+      overflow: hidden;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f0ead6;
+      color: var(--accent-text);
+      font-weight: 750;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .conversation-button.selected .conversation-mode { background: #ded8ea; }
+
+    .delete-chat {
+      flex: none;
+      align-self: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+    .conversation-item:hover .delete-chat,
+    .delete-chat:focus-visible { opacity: 1; }
+
+    .delete-chat:hover {
       background: #fbeef0;
       color: var(--error);
     }
 
-    .save-note {
-      margin: 14px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
+    .delete-chat:disabled {
+      opacity: 0.25;
+      cursor: wait;
     }
 
-    .workspace { min-width: 0; }
+    .empty-history {
+      margin: 6px 10px;
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: center;
+    }
 
-    .hero { margin: 6px 0 22px; }
+    .sidebar-foot {
+      flex: none;
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--line);
+    }
 
-    .hero .eyebrow {
+    .save-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .sidebar-tip {
+      margin: 5px 0 0;
+      color: #7d6d86;
+      font-size: 11px;
+    }
+
+    /* ---------- Chat ---------- */
+
+    .chat {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--chat-bg);
+      border: 1px solid var(--chat-line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      color: var(--chat-text);
+      color-scheme: dark;
+      scrollbar-color: var(--vintage-lavender) var(--chat-deep);
+    }
+
+    .chat-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--chat-line);
+      background: var(--chat-head);
+    }
+
+    .history-toggle {
+      display: none;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex: none;
+      padding: 0;
+      border: 1px solid var(--chat-line);
+      border-radius: 11px;
+      background: transparent;
+      color: var(--chat-text);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .history-toggle:hover {
+      border-color: var(--ash-grey);
+      background: rgba(160, 193, 185, 0.14);
+    }
+
+    .head-avatar {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--pearl-beige);
+      color: var(--midnight-violet);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--chat-head);
+      border-radius: 50%;
+      background: var(--pacific-blue);
+    }
+
+    .chat-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-title h2 {
+      margin: 0;
+      overflow: hidden;
+      font-size: 16.5px;
+      line-height: 1.3;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .chat-title p {
+      margin: 2px 0 0;
+      overflow: hidden;
+      color: var(--chat-muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .mode-badge {
+      flex: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(112, 105, 147, 0.36);
+      color: var(--pearl-beige);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px clamp(14px, 3vw, 34px) 10px;
+      background: linear-gradient(180deg, rgba(160, 193, 185, 0.10), transparent 160px);
+      scroll-behavior: smooth;
+    }
+
+    .messages.is-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .welcome {
+      width: 100%;
+      max-width: 760px;
+      padding: 10px 0 20px;
+    }
+
+    .welcome .eyebrow {
       margin: 0 0 8px;
-      color: var(--accent-text);
-      font-size: 12px;
+      color: var(--ash-grey);
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .hero h2 {
+    .welcome h2 {
       margin: 0;
-      max-width: 720px;
-      font-size: clamp(30px, 4vw, 44px);
+      font-size: clamp(28px, 3.6vw, 40px);
       line-height: 1.08;
       letter-spacing: -0.035em;
     }
 
-    .hero p {
-      max-width: 650px;
+    .welcome > p {
+      max-width: 620px;
       margin: 12px 0 0;
-      color: var(--muted);
+      color: var(--chat-muted);
+      font-size: 15.5px;
     }
 
-    .modes {
+    .starters {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-top: 22px;
     }
 
-    .mode {
+    .starter {
+      padding: 12px 14px;
       text-align: left;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--card);
-      color: var(--ink);
+      border: 1px solid var(--chat-line);
+      border-radius: 14px;
+      background: rgba(244, 232, 193, 0.06);
+      color: var(--chat-text);
       cursor: pointer;
-      transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+      transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
     }
 
-    .mode:hover {
+    .starter:hover {
       border-color: var(--ash-grey);
+      background: rgba(160, 193, 185, 0.14);
+      transform: translateY(-1px);
     }
 
-    .mode.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 3px rgba(112, 105, 147, 0.18);
-    }
-
-    .mode-title {
+    .starter-mode {
       display: block;
-      font-weight: 750;
-      font-size: 15px;
-      line-height: 1.25;
+      margin-bottom: 4px;
+      color: var(--ash-grey);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .mode-copy {
+    .starter-text {
       display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 650;
       line-height: 1.35;
     }
 
-    .ask {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+    .welcome-note {
+      margin: 14px 0 0;
+      color: var(--chat-muted);
+      font-size: 11.5px;
     }
 
-    .field-head {
+    .day-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 2px 0 18px;
+      color: var(--chat-muted);
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .day-divider::before,
+    .day-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--chat-line);
+    }
+
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .message-row.user { flex-direction: row-reverse; }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .message-row.assistant .avatar {
+      background: var(--pearl-beige);
+      color: var(--midnight-violet);
+    }
+
+    .message-row.user .avatar {
+      background: var(--pacific-blue);
+      color: var(--midnight-violet);
+    }
+
+    .message-body {
+      min-width: 0;
+      max-width: min(660px, 78%);
+    }
+
+    .message-row.user .message-body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .message-meta {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 7px;
+      margin: 0 3px 4px;
+      color: var(--chat-muted);
+      font-size: 11px;
     }
 
-    label {
+    .message-row.user .message-meta { flex-direction: row-reverse; }
+
+    .message-name {
+      color: var(--chat-text);
+      font-size: 12px;
       font-weight: 750;
     }
 
-    .example {
-      border: 0;
-      background: transparent;
-      color: var(--accent-text);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      padding: 0;
+    .message-time { font-variant-numeric: tabular-nums; }
+
+    .message-mode {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(160, 193, 185, 0.14);
+      color: var(--ash-grey);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
-    textarea {
-      width: 100%;
-      min-height: 132px;
-      resize: vertical;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--ink);
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 15px;
+      font-size: 15px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .message-row.assistant .bubble {
+      background: var(--chat-soft);
+      border: 1px solid var(--chat-line);
+      border-bottom-left-radius: 5px;
+    }
+
+    .message-row.user .bubble {
+      background: var(--pacific-blue);
+      color: var(--midnight-violet);
+      border-bottom-right-radius: 5px;
+    }
+
+    .typing-bubble {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 20px;
+      padding: 13px 15px;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ash-grey);
+      animation: typing 1.15s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .chat-error {
+      max-width: 660px;
+      margin: 0 0 16px 41px;
+      padding: 12px 14px;
+      border: 1px solid #7d3a4a;
+      border-radius: 13px;
+      background: #472430;
+      color: #f3c7ce;
+      font-size: 13px;
       line-height: 1.5;
     }
 
-    textarea:focus {
-      outline: 3px solid rgba(112, 105, 147, 0.22);
-      border-color: var(--accent);
+    .chat-error strong {
+      display: block;
+      margin-bottom: 2px;
     }
 
-    .actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
+    .chat-error p { margin: 0; }
 
-    .hint {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.4;
-    }
-
-    .primary {
-      padding: 12px 22px;
+    .chat-error button {
+      margin-top: 7px;
+      padding: 0;
       border: 0;
-      border-radius: 999px;
-      background: var(--midnight-violet);
-      color: var(--pearl-beige);
+      background: transparent;
+      color: #f3c7ce;
+      font-size: 12px;
       font-weight: 750;
+      text-decoration: underline;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .primary:hover { background: #4b3353; }
+    /* ---------- Composer ---------- */
 
-    .primary:disabled,
-    .mode:disabled,
-    .example:disabled,
-    .new-idea:disabled,
-    .remove:disabled {
+    .composer-wrap {
+      flex: none;
+      padding: 10px clamp(12px, 3vw, 26px) 12px;
+      border-top: 1px solid var(--chat-line);
+      background: var(--chat-head);
+    }
+
+    .mode-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 9px;
+      scrollbar-width: none;
+    }
+
+    .mode-row::-webkit-scrollbar { display: none; }
+
+    .mode-chip {
+      flex: none;
+      padding: 5px 10px;
+      border: 1px solid var(--chat-line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--chat-muted);
+      font-size: 11.5px;
+      font-weight: 750;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .mode-chip:hover {
+      border-color: var(--ash-grey);
+      color: var(--chat-text);
+    }
+
+    .mode-chip.active {
+      border-color: var(--vintage-lavender);
+      background: rgba(112, 105, 147, 0.38);
+      color: var(--pearl-beige);
+    }
+
+    .mode-chip:disabled {
       opacity: 0.55;
       cursor: wait;
     }
 
-    .answer-panel {
-      margin-top: 20px;
-      padding: 20px;
-      background: var(--card);
-      border: 1px solid #bfd4d8;
-      border-left: 5px solid var(--pacific-blue);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 7px 7px 7px 13px;
+      border: 1px solid var(--chat-line);
+      border-radius: 16px;
+      background: var(--chat-deep);
     }
 
-    .answer-head {
+    .composer:focus-within {
+      border-color: var(--ash-grey);
+      box-shadow: 0 0 0 3px rgba(160, 193, 185, 0.16);
+    }
+
+    .composer textarea {
+      flex: 1;
+      min-height: 26px;
+      max-height: 150px;
+      padding: 6px 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--chat-text);
+      font-size: 15px;
+      line-height: 1.45;
+      resize: none;
+    }
+
+    .composer textarea::placeholder { color: #a99bb3; }
+
+    .send {
+      flex: none;
+      height: 38px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--midnight-violet);
-      color: var(--pearl-beige);
-      font-size: 10.5px;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--pearl-beige);
+      color: var(--midnight-violet);
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    .answer-mode {
-      color: var(--muted);
-      font-size: 12.5px;
+    .send:hover { background: var(--ash-grey); }
+
+    .send:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
 
-    .answer {
-      white-space: pre-wrap;
-      line-height: 1.65;
-      font-size: 16px;
+    .send svg {
+      width: 15px;
+      height: 15px;
     }
 
-    .error {
-      margin: 18px 0 0;
-      padding: 14px 16px;
-      border: 1px solid #e2b9bf;
-      border-radius: 12px;
-      background: #fbeef0;
-      color: var(--error);
-      line-height: 1.5;
+    .composer-hint {
+      margin: 7px 2px 0;
+      color: var(--chat-muted);
+      font-size: 11px;
     }
 
-    .safety {
-      margin-top: 26px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.6;
+    .safety-note {
+      margin: 7px 2px 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--chat-line);
+      color: var(--chat-muted);
+      font-size: 10.5px;
+      line-height: 1.45;
     }
 
-    .safety a {
-      color: var(--accent-text);
-      font-weight: 750;
+    .safety-note strong { color: var(--chat-text); }
+
+    .safety-note a {
+      color: var(--ash-grey);
+      font-weight: 800;
+    }
+
+    /* ---------- Mobile history drawer ---------- */
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(51, 30, 56, 0.38);
+      backdrop-filter: blur(2px);
     }
 
     @media (max-width: 900px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
-      .idea-list { max-height: 220px; }
+      .app {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 0;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 10px;
+        bottom: 10px;
+        left: 10px;
+        z-index: 22;
+        width: min(330px, calc(100vw - 20px));
+        transform: translateX(calc(-100% - 20px));
+        transition: transform 220ms ease;
+      }
+
+      .sidebar.open { transform: translateX(0); }
+
+      .history-toggle { display: grid; }
+
+      .chat {
+        height: 100%;
+        border-radius: 20px;
+      }
+
+      .mode-badge { display: none; }
     }
 
-    @media (max-width: 560px) {
-      .app { padding: 14px; gap: 14px; }
-      .sidebar, .ask, .answer-panel { padding: 16px; }
-      .modes { grid-template-columns: 1fr; }
-      .hero h2 { font-size: 31px; }
-      .actions { align-items: stretch; }
-      .primary { width: 100%; }
+    @media (max-width: 620px) {
+      .app { padding: 6px; }
+
+      .sidebar {
+        top: 6px;
+        bottom: 6px;
+        left: 6px;
+        width: min(320px, calc(100vw - 12px));
+      }
+
+      .chat { border-radius: 17px; }
+
+      .chat-head {
+        gap: 8px;
+        padding: 11px 12px;
+      }
+
+      .head-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        font-size: 14px;
+      }
+
+      .chat-title h2 { font-size: 14.5px; }
+      .chat-title p { font-size: 10.5px; }
+
+      .messages { padding: 16px 12px 8px; }
+
+      .message-body { max-width: 84%; }
+
+      .avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        font-size: 11px;
+      }
+
+      .bubble {
+        padding: 9px 12px;
+        font-size: 14.5px;
+      }
+
+      .starters { grid-template-columns: 1fr; }
+      .welcome h2 { font-size: 30px; }
+
+      .composer-wrap { padding: 8px 10px 10px; }
+      .mode-row { padding-bottom: 7px; }
+      .composer { padding: 6px 6px 6px 11px; }
+
+      .send {
+        height: 36px;
+        padding: 0 11px;
+      }
+
+      .composer-hint { display: none; }
+
+      .safety-note {
+        margin-top: 6px;
+        font-size: 10px;
+      }
+    }
+
+    @media (hover: none) {
+      .delete-chat { opacity: 0.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .messages { scroll-behavior: auto; }
+      .sidebar { transition: none; }
+      .starter { transition: none; }
+      .typing-dot { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">C</div>
-        <div>
-          <h1>Counselor</h1>
-          <p>Second opinion, not a yes-machine.</p>
+    <aside id="sidebar" class="sidebar" aria-label="Conversation history">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">C</div>
+          <div>
+            <h1>Counselor</h1>
+            <p>Second opinion, not a yes-machine.</p>
+          </div>
         </div>
+
+        <button id="new-chat" class="new-chat" type="button">
+          <span class="plus" aria-hidden="true">+</span>
+          New conversation
+        </button>
       </div>
 
-      <button id="new-idea" class="new-idea" type="button">+ New idea</button>
-
-      <div class="saved-head">
-        <h2>My ideas</h2>
-        <span id="idea-count" class="count"></span>
+      <div class="history-head">
+        <h2>Previous conversations</h2>
+        <span id="conversation-count" class="count"></span>
       </div>
-      <ul id="idea-list" class="idea-list"></ul>
-      <p class="save-note">Saves on this computer only for now.</p>
+
+      <ul id="conversation-list" class="conversation-list"></ul>
+
+      <div class="sidebar-foot">
+        <p class="save-note">Saves on this computer only for now.</p>
+        <p class="sidebar-tip">Click any conversation to reopen it.</p>
+      </div>
     </aside>
 
-    <main class="workspace">
-      <header class="hero">
-        <p class="eyebrow">A second opinion that isn’t afraid to disagree</p>
-        <h2>Think through what might happen before you commit.</h2>
-        <p>
-          ChatGPT tends to agree with you. Counselor is built to challenge your plan,
-          show the risks, and help you find a better next step.
-        </p>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <main class="chat">
+      <header class="chat-head">
+        <button
+          id="history-toggle"
+          class="history-toggle"
+          type="button"
+          aria-label="Show conversation history"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >☰</button>
+
+        <div class="head-avatar" aria-hidden="true">
+          C
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="chat-title">
+          <h2 id="chat-title">New conversation</h2>
+          <p id="chat-subtitle">A second opinion that isn’t afraid to disagree.</p>
+        </div>
+
+        <span id="chat-mode" class="mode-badge">Pros &amp; cons</span>
       </header>
 
-      <section class="modes" aria-label="Choose what you need">
-        <button type="button" class="mode active" data-mode="pros-cons" aria-pressed="true">
-          <span class="mode-title">1. Pros &amp; cons</span>
-          <span class="mode-copy">See both sides before you commit.</span>
-        </button>
-        <button type="button" class="mode" data-mode="challenge" aria-pressed="false">
-          <span class="mode-title">2. Challenge my assumptions</span>
-          <span class="mode-copy">Find the weak spots in your plan.</span>
-        </button>
-        <button type="button" class="mode" data-mode="risks" aria-pressed="false">
-          <span class="mode-title">3. Risks</span>
-          <span class="mode-copy">What could go wrong?</span>
-        </button>
-        <button type="button" class="mode" data-mode="question" aria-pressed="false">
-          <span class="mode-title">4. Ask a question</span>
-          <span class="mode-copy">Get a clear, safe answer.</span>
-        </button>
-      </section>
+      <section id="messages" class="messages" role="log" aria-label="Conversation"></section>
+      <p id="status" class="sr-only" aria-live="polite"></p>
 
-      <form id="ask" class="ask">
-        <div class="field-head">
-          <label id="message-label" for="message">Your idea</label>
-          <button type="button" id="example" class="example">Try an example</button>
+      <footer class="composer-wrap">
+        <div class="mode-row" role="group" aria-label="Choose what Counselor should do">
+          <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true">Pros &amp; cons</button>
+          <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false">Challenge my assumptions</button>
+          <button type="button" class="mode-chip" data-mode="risks" aria-pressed="false">Risks</button>
+          <button type="button" class="mode-chip" data-mode="question" aria-pressed="false">Ask a question</button>
         </div>
-        <textarea
-          id="message"
-          name="message"
-          rows="5"
-          placeholder="Describe the idea you are thinking about..."
-          required
-        ></textarea>
-        <div class="actions">
-          <p class="hint">Counselor will not always agree. That is the point.</p>
-          <button type="submit" id="submit" class="primary">Show pros &amp; cons</button>
-        </div>
-      </form>
 
-      <section id="answer-panel" class="answer-panel" hidden aria-live="polite">
-        <div class="answer-head">
-          <span class="badge">Second opinion</span>
-          <span id="answer-mode" class="answer-mode"></span>
-        </div>
-        <div id="answer" class="answer"></div>
-      </section>
+        <form id="composer" class="composer">
+          <label class="sr-only" for="message">Message Counselor</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="1"
+            placeholder="Describe an idea or ask a question…"
+            required
+          ></textarea>
+          <button type="submit" id="send" class="send">
+            <span id="send-label">Send</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5"></path>
+              <path d="m5 12 7-7 7 7"></path>
+            </svg>
+          </button>
+        </form>
 
-      <p id="error" class="error" role="alert" hidden></p>
-
-      <footer class="safety">
-        <strong>Safety first.</strong> Counselor does not give medical, legal, or emergency
-        advice. If you might hurt yourself or someone else, call or text
-        <a href="tel:988">988</a> and talk to a trusted adult right now.
+        <p id="composer-hint" class="composer-hint">Enter to send · Shift + Enter for a new line</p>
+        <p class="safety-note">
+          <strong>Safety first.</strong> No medical, legal, or emergency advice. If you might
+          hurt yourself or someone else, call or text <a href="tel:988">988</a> and talk to a
+          trusted adult right now.
+        </p>
       </footer>
     </main>
   </div>
 
   <script type="module">
-    import { listIdeas, saveIdea, deleteIdea } from './storage.js';
+    import { listConversations, addMessage, deleteConversation } from './storage.js';
 
     const MODES = {
       'pros-cons': {
         label: 'Pros & cons',
-        labelText: 'Your idea',
-        placeholder: 'Describe the idea you are thinking about...',
-        example: 'I want to start a weekend dog-walking service in my neighborhood.',
-        button: 'Show pros & cons',
+        placeholder: 'Describe an idea and I’ll give you both sides…',
       },
       challenge: {
         label: 'Challenge my assumptions',
-        labelText: 'Your plan',
-        placeholder: 'Describe your plan and what you are assuming will happen...',
-        example: 'I plan to finish my science project in one weekend because I work best under pressure.',
-        button: 'Challenge my plan',
+        placeholder: 'Describe your plan and what you’re assuming will happen…',
       },
       risks: {
         label: 'Risks',
-        labelText: 'Your idea',
-        placeholder: 'Describe the idea and who it affects...',
-        example: 'I want to lend my friend my expensive headphones for a school trip.',
-        button: 'Show risks',
+        placeholder: 'Describe the idea and who it could affect…',
       },
       question: {
         label: 'Ask a question',
-        labelText: 'Your question',
-        placeholder: 'Ask a question about planning, time, or what to do next...',
-        example: 'How much time should I leave for a group project?',
-        button: 'Ask Counselor',
+        placeholder: 'Ask a question about planning, time, or what to do next…',
       },
     };
 
-    const modeButtons = [...document.querySelectorAll('.mode')];
-    const form = document.querySelector('#ask');
+    const STARTERS = [
+      {
+        mode: 'pros-cons',
+        label: 'Test an idea',
+        prompt: 'I want to start a weekend dog-walking service in my neighborhood.',
+      },
+      {
+        mode: 'challenge',
+        label: 'Challenge a plan',
+        prompt: 'I plan to finish my science project in one weekend because I work best under pressure.',
+      },
+      {
+        mode: 'risks',
+        label: 'Spot the risks',
+        prompt: 'I want to lend my friend my expensive headphones for a school trip.',
+      },
+      {
+        mode: 'question',
+        label: 'Ask a question',
+        prompt: 'How much time should I leave for a group project?',
+      },
+    ];
+
+    const sidebar = document.querySelector('#sidebar');
+    const scrim = document.querySelector('#scrim');
+    const historyToggle = document.querySelector('#history-toggle');
+    const newChatButton = document.querySelector('#new-chat');
+    const conversationList = document.querySelector('#conversation-list');
+    const conversationCount = document.querySelector('#conversation-count');
+    const chatTitle = document.querySelector('#chat-title');
+    const chatSubtitle = document.querySelector('#chat-subtitle');
+    const chatMode = document.querySelector('#chat-mode');
+    const messagesBox = document.querySelector('#messages');
+    const status = document.querySelector('#status');
+    const composer = document.querySelector('#composer');
     const messageInput = document.querySelector('#message');
-    const messageLabel = document.querySelector('#message-label');
-    const submitButton = document.querySelector('#submit');
-    const exampleButton = document.querySelector('#example');
-    const answerPanel = document.querySelector('#answer-panel');
-    const answerBox = document.querySelector('#answer');
-    const answerMode = document.querySelector('#answer-mode');
-    const errorBox = document.querySelector('#error');
-    const ideaList = document.querySelector('#idea-list');
-    const ideaCount = document.querySelector('#idea-count');
-    const newIdeaButton = document.querySelector('#new-idea');
+    const sendButton = document.querySelector('#send');
+    const sendLabel = document.querySelector('#send-label');
+    const composerHint = document.querySelector('#composer-hint');
+    const modeChips = [...document.querySelectorAll('.mode-chip')];
 
-    let mode = 'pros-cons';
+    const timeFormatter = new Intl.DateTimeFormat(undefined, {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    const dayFormatter = new Intl.DateTimeFormat(undefined, {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
+    });
+    const shortDateFormatter = new Intl.DateTimeFormat(undefined, {
+      month: 'short',
+      day: 'numeric',
+    });
+    const weekdayFormatter = new Intl.DateTimeFormat(undefined, {
+      weekday: 'short',
+    });
+
+    let conversations = listConversations();
+    let activeId = conversations[0]?.id || null;
+    let mode = activeId ? conversations[0].mode : 'pros-cons';
     let busy = false;
-    let currentIdeaId = null;
-    let currentIdeaTitle = '';
+    let pendingConversationId = null;
+    let error = null;
 
-    function config() {
-      return MODES[mode] || MODES['pros-cons'];
+    function activeConversation() {
+      return conversations.find((conversation) => conversation.id === activeId) || null;
+    }
+
+    function isSameDay(a, b) {
+      return (
+        a.getFullYear() === b.getFullYear() &&
+        a.getMonth() === b.getMonth() &&
+        a.getDate() === b.getDate()
+      );
+    }
+
+    function formatTime(iso) {
+      const date = new Date(iso);
+      return Number.isNaN(date.getTime()) ? '' : timeFormatter.format(date);
+    }
+
+    function formatDayLabel(iso) {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return '';
+      const today = new Date();
+      if (isSameDay(date, today)) return 'Today';
+
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      if (isSameDay(date, yesterday)) return 'Yesterday';
+
+      if (date.getFullYear() === today.getFullYear()) return dayFormatter.format(date);
+      return date.toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
+    }
+
+    function formatRelative(iso) {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return '';
+
+      const today = new Date();
+      if (isSameDay(date, today)) return formatTime(iso);
+
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      if (isSameDay(date, yesterday)) return 'Yesterday';
+
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const startOfDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const days = Math.round((startOfToday - startOfDate) / 86_400_000);
+      if (days > 0 && days < 7) return weekdayFormatter.format(date);
+      return shortDateFormatter.format(date);
+    }
+
+    function dayKey(iso) {
+      const date = new Date(iso);
+      return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    }
+
+    function resizeComposer() {
+      messageInput.style.height = 'auto';
+      messageInput.style.height = `${Math.min(messageInput.scrollHeight, 150)}px`;
+    }
+
+    function scrollToBottom() {
+      requestAnimationFrame(() => {
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      });
     }
 
     function setMode(next) {
-      if (!MODES[next]) return;
+      if (!MODES[next] || busy) return;
       mode = next;
-      modeButtons.forEach((button) => {
-        const active = button.dataset.mode === mode;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
+      renderComposer();
+    }
+
+    function renderComposer() {
+      modeChips.forEach((chip) => {
+        const active = chip.dataset.mode === mode;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+        chip.disabled = busy;
       });
-      messageLabel.textContent = config().labelText;
-      messageInput.placeholder = config().placeholder;
-      submitButton.textContent = config().button;
+
+      chatMode.textContent = MODES[mode].label;
+      messageInput.placeholder = MODES[mode].placeholder;
+      sendButton.disabled = busy;
+      sendLabel.textContent = busy ? 'Thinking…' : 'Send';
+      composerHint.textContent = busy
+        ? 'Counselor is thinking…'
+        : 'Enter to send · Shift + Enter for a new line';
     }
 
-    function hideAnswer() {
-      answerPanel.hidden = true;
-      answerBox.textContent = '';
+    function renderHeader() {
+      const conversation = activeConversation();
+      chatTitle.textContent = conversation ? conversation.title : 'New conversation';
+      chatSubtitle.textContent = conversation
+        ? `${conversation.messages.length} message${conversation.messages.length === 1 ? '' : 's'} · Saved on this computer`
+        : 'A second opinion that isn’t afraid to disagree.';
+      document.title = conversation
+        ? `${conversation.title} — Counselor`
+        : 'Counselor — a second opinion that disagrees';
     }
 
-    function showAnswer(text, answerModeKey) {
-      answerBox.textContent = text;
-      answerMode.textContent = (MODES[answerModeKey] || MODES['pros-cons']).label;
-      answerPanel.hidden = false;
-      answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    function renderSidebar() {
+      conversationCount.textContent = conversations.length
+        ? String(conversations.length)
+        : '';
+      conversationList.replaceChildren();
 
-    function hideError() {
-      errorBox.hidden = true;
-      errorBox.textContent = '';
-    }
+      if (!conversations.length) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-history';
+        empty.textContent = 'No conversations yet. Ask your first question to start one.';
+        conversationList.append(empty);
+        return;
+      }
 
-    function showError(message) {
-      errorBox.textContent = message;
-      errorBox.hidden = false;
-      hideAnswer();
-    }
-
-    function renderIdeas() {
-      const ideas = listIdeas();
-      ideaCount.textContent = ideas.length ? String(ideas.length) : '';
-      ideaList.replaceChildren();
-
-      ideas.forEach((idea) => {
+      conversations.forEach((conversation) => {
         const item = document.createElement('li');
-        item.className = 'idea-item';
+        item.className = 'conversation-item';
 
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'idea-button';
-        if (idea.id === currentIdeaId) button.classList.add('selected');
+        button.className = 'conversation-button';
+        if (conversation.id === activeId) {
+          button.classList.add('selected');
+          button.setAttribute('aria-current', 'true');
+        }
 
         const title = document.createElement('span');
-        title.className = 'idea-title';
-        title.textContent = idea.title;
+        title.className = 'conversation-title';
+        title.textContent = conversation.title;
+
+        const preview = document.createElement('span');
+        preview.className = 'conversation-preview';
+        const last = conversation.messages[conversation.messages.length - 1];
+        const who = last && last.role === 'assistant' ? 'Counselor: ' : 'You: ';
+        preview.textContent = last
+          ? `${who}${last.text.replace(/\s+/g, ' ')}`
+          : 'No messages yet';
 
         const meta = document.createElement('span');
-        meta.className = 'idea-meta';
-        const modeLabel = (MODES[idea.mode] || MODES['pros-cons']).label;
-        const status = idea.answer
-          ? 'answered'
-          : idea.id.startsWith('sample-')
-            ? 'sample'
-            : 'saved';
-        meta.textContent = `${modeLabel} · ${status}`;
+        meta.className = 'conversation-meta';
 
-        button.append(title, meta);
-        button.addEventListener('click', () => loadIdea(idea));
+        const modeLabel = document.createElement('span');
+        modeLabel.className = 'conversation-mode';
+        modeLabel.textContent = (MODES[conversation.mode] || MODES['pros-cons']).label;
+
+        const time = document.createElement('span');
+        time.className = 'conversation-time';
+        time.textContent = formatRelative(conversation.updatedAt);
+
+        meta.append(modeLabel, time);
+        button.append(title, preview, meta);
+        button.addEventListener('click', () => {
+          loadConversation(conversation.id);
+          closeSidebar();
+        });
 
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.className = 'remove';
-        remove.setAttribute('aria-label', `Remove ${idea.title}`);
+        remove.className = 'delete-chat';
+        remove.setAttribute('aria-label', `Delete conversation: ${conversation.title}`);
         remove.textContent = '×';
+        remove.disabled = busy;
         remove.addEventListener('click', (event) => {
           event.stopPropagation();
-          deleteIdea(idea.id);
-          if (currentIdeaId === idea.id) {
-            currentIdeaId = null;
-            currentIdeaTitle = '';
+          if (!window.confirm('Delete this conversation? This cannot be undone.')) return;
+
+          deleteConversation(conversation.id);
+          conversations = listConversations();
+
+          if (activeId === conversation.id) {
+            if (conversations.length) {
+              loadConversation(conversations[0].id);
+            } else {
+              newChat();
+            }
+          } else {
+            renderAll();
           }
-          renderIdeas();
         });
 
         item.append(button, remove);
-        ideaList.append(item);
+        conversationList.append(item);
       });
     }
 
-    function loadIdea(idea) {
-      currentIdeaId = idea.id;
-      currentIdeaTitle = idea.title;
-      messageInput.value = idea.title;
-      setMode(idea.mode);
-      hideError();
-      if (idea.answer) showAnswer(idea.answer, idea.mode);
-      else hideAnswer();
-      renderIdeas();
+    function messageNode(message) {
+      const row = document.createElement('article');
+      row.className = `message-row ${message.role}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = message.role === 'user' ? 'Y' : 'C';
+
+      const body = document.createElement('div');
+      body.className = 'message-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'message-meta';
+
+      const name = document.createElement('span');
+      name.className = 'message-name';
+      name.textContent = message.role === 'user' ? 'You' : 'Counselor';
+
+      const time = document.createElement('time');
+      time.className = 'message-time';
+      time.dateTime = message.createdAt;
+      time.textContent = formatTime(message.createdAt);
+      time.title = new Date(message.createdAt).toLocaleString();
+
+      meta.append(name, time);
+
+      if (message.role === 'assistant') {
+        const modeTag = document.createElement('span');
+        modeTag.className = 'message-mode';
+        modeTag.textContent = (MODES[message.mode] || MODES['pros-cons']).label;
+        meta.append(modeTag);
+      }
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = message.text;
+
+      body.append(meta, bubble);
+      row.append(avatar, body);
+      return row;
+    }
+
+    function typingNode() {
+      const row = document.createElement('article');
+      row.className = 'message-row assistant typing';
+      row.setAttribute('aria-label', 'Counselor is thinking');
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = 'C';
+
+      const body = document.createElement('div');
+      body.className = 'message-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'message-meta';
+
+      const name = document.createElement('span');
+      name.className = 'message-name';
+      name.textContent = 'Counselor';
+
+      const thinking = document.createElement('span');
+      thinking.className = 'message-time';
+      thinking.textContent = 'thinking…';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble typing-bubble';
+      for (let index = 0; index < 3; index += 1) {
+        const dot = document.createElement('span');
+        dot.className = 'typing-dot';
+        bubble.append(dot);
+      }
+
+      meta.append(name, thinking);
+      body.append(meta, bubble);
+      row.append(avatar, body);
+      return row;
+    }
+
+    function errorNode(text) {
+      const card = document.createElement('div');
+      card.className = 'chat-error';
+      card.setAttribute('role', 'alert');
+
+      const title = document.createElement('strong');
+      title.textContent = 'Counselor could not answer.';
+
+      const copy = document.createElement('p');
+      copy.textContent = text;
+
+      const dismiss = document.createElement('button');
+      dismiss.type = 'button';
+      dismiss.textContent = 'Dismiss';
+      dismiss.addEventListener('click', () => {
+        error = null;
+        renderMessages();
+      });
+
+      card.append(title, copy, dismiss);
+      return card;
+    }
+
+    function welcomeNode() {
+      const wrap = document.createElement('div');
+      wrap.className = 'welcome';
+
+      const eyebrow = document.createElement('p');
+      eyebrow.className = 'eyebrow';
+      eyebrow.textContent = 'A second opinion that isn’t afraid to disagree';
+
+      const heading = document.createElement('h2');
+      heading.textContent = 'What are you thinking about?';
+
+      const copy = document.createElement('p');
+      copy.textContent =
+        'Describe an idea or ask a question. Counselor will show both sides, challenge weak spots, and name the risks before you commit.';
+
+      const starters = document.createElement('div');
+      starters.className = 'starters';
+
+      STARTERS.forEach((starter) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'starter';
+
+        const label = document.createElement('span');
+        label.className = 'starter-mode';
+        label.textContent = starter.label;
+
+        const text = document.createElement('span');
+        text.className = 'starter-text';
+        text.textContent = starter.prompt;
+
+        button.append(label, text);
+        button.addEventListener('click', () => {
+          if (busy) return;
+          setMode(starter.mode);
+          messageInput.value = starter.prompt;
+          resizeComposer();
+          messageInput.focus();
+        });
+
+        starters.append(button);
+      });
+
+      const note = document.createElement('p');
+      note.className = 'welcome-note';
+      note.textContent = 'Your conversations are saved on this computer only for now.';
+
+      wrap.append(eyebrow, heading, copy, starters, note);
+      return wrap;
+    }
+
+    function renderMessages() {
+      const conversation = activeConversation();
+      const hasMessages = Boolean(conversation && conversation.messages.length);
+      messagesBox.classList.toggle('is-empty', !hasMessages);
+      messagesBox.replaceChildren();
+
+      if (!hasMessages) {
+        messagesBox.append(welcomeNode());
+        if (error && error.conversationId === activeId) {
+          messagesBox.append(errorNode(error.message));
+        }
+        return;
+      }
+
+      let lastDay = null;
+      conversation.messages.forEach((message) => {
+        const key = dayKey(message.createdAt);
+        if (key !== lastDay) {
+          const divider = document.createElement('div');
+          divider.className = 'day-divider';
+          divider.setAttribute('role', 'separator');
+          divider.textContent = formatDayLabel(message.createdAt);
+          messagesBox.append(divider);
+          lastDay = key;
+        }
+        messagesBox.append(messageNode(message));
+      });
+
+      if (busy && pendingConversationId === conversation.id) {
+        messagesBox.append(typingNode());
+      }
+
+      if (error && error.conversationId === conversation.id) {
+        messagesBox.append(errorNode(error.message));
+      }
+
+      scrollToBottom();
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderHeader();
+      renderComposer();
+      renderMessages();
+    }
+
+    function loadConversation(id) {
+      const conversation = conversations.find((item) => item.id === id);
+      if (!conversation) {
+        newChat();
+        return;
+      }
+
+      activeId = conversation.id;
+      mode = conversation.mode;
+      renderAll();
+      scrollToBottom();
       messageInput.focus();
     }
 
-    modeButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        if (!busy) setMode(button.dataset.mode);
-      });
-    });
-
-    exampleButton.addEventListener('click', () => {
-      messageInput.value = config().example;
-      messageInput.focus();
-    });
-
-    newIdeaButton.addEventListener('click', () => {
-      currentIdeaId = null;
-      currentIdeaTitle = '';
+    function newChat() {
+      activeId = null;
+      mode = 'pros-cons';
+      error = null;
       messageInput.value = '';
-      setMode('pros-cons');
-      hideAnswer();
-      hideError();
-      renderIdeas();
+      resizeComposer();
+      renderAll();
       messageInput.focus();
-    });
+      closeSidebar();
+    }
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+    function openSidebar() {
+      sidebar.classList.add('open');
+      scrim.hidden = false;
+      historyToggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      scrim.hidden = true;
+      historyToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    async function sendMessage() {
       if (busy) return;
 
       const text = messageInput.value.trim();
@@ -724,33 +1540,45 @@
         return;
       }
 
-      hideError();
-      hideAnswer();
-      busy = true;
-      submitButton.disabled = true;
-      submitButton.textContent = 'Thinking…';
-      modeButtons.forEach((button) => { button.disabled = true; });
-      exampleButton.disabled = true;
-      newIdeaButton.disabled = true;
+      const usedMode = mode;
+      const conversationBefore = activeConversation();
+      const earlier = conversationBefore
+        ? conversationBefore.messages.slice(-10).map((message) => ({
+            role: message.role,
+            text: message.text,
+          }))
+        : [];
 
-      const sameIdea = Boolean(currentIdeaId && text === currentIdeaTitle);
-      const saved = saveIdea({
-        id: sameIdea ? currentIdeaId : undefined,
-        title: text,
-        mode,
-        answer: '',
+      const saved = addMessage({
+        conversationId: activeId,
+        role: 'user',
+        text,
+        mode: usedMode,
       });
-      if (saved) {
-        currentIdeaId = saved.id;
-        currentIdeaTitle = text;
-        renderIdeas();
+
+      if (!saved) {
+        error = { conversationId: activeId, message: 'Counselor could not save this message.' };
+        renderMessages();
+        return;
       }
+
+      const conversationId = saved.id;
+      activeId = conversationId;
+      error = null;
+      busy = true;
+      pendingConversationId = conversationId;
+      conversations = listConversations();
+      messageInput.value = '';
+      resizeComposer();
+      renderAll();
+      scrollToBottom();
+      status.textContent = 'Counselor is thinking.';
 
       try {
         const response = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, mode }),
+          body: JSON.stringify({ message: text, mode: usedMode, history: earlier }),
         });
 
         let data = null;
@@ -762,34 +1590,75 @@
 
         if (!response.ok || (data && data.error)) {
           throw new Error(
-            (data && data.error && data.error.message) || 'Counselor could not answer right now.'
+            (data && data.error && data.error.message) ||
+              'Counselor could not answer right now.'
           );
         }
         if (!data || !data.answer) {
           throw new Error('Counselor sent an empty answer.');
         }
 
-        showAnswer(data.answer, mode);
-        saveIdea({ id: currentIdeaId, title: text, mode, answer: data.answer });
-        renderIdeas();
+        addMessage({
+          conversationId,
+          role: 'assistant',
+          text: data.answer,
+          mode: usedMode,
+        });
+        status.textContent = 'Counselor replied.';
       } catch (problem) {
         const friendly =
           problem instanceof TypeError
             ? 'I could not reach the server. Please check your internet connection and try again.'
             : problem.message;
-        showError(friendly);
+        error = { conversationId, message: friendly };
+        status.textContent = `Counselor could not answer. ${friendly}`;
       } finally {
         busy = false;
-        submitButton.disabled = false;
-        submitButton.textContent = config().button;
-        modeButtons.forEach((button) => { button.disabled = false; });
-        exampleButton.disabled = false;
-        newIdeaButton.disabled = false;
+        pendingConversationId = null;
+        conversations = listConversations();
+        renderAll();
+        scrollToBottom();
+        messageInput.focus();
+      }
+    }
+
+    modeChips.forEach((chip) => {
+      chip.addEventListener('click', () => setMode(chip.dataset.mode));
+    });
+
+    newChatButton.addEventListener('click', newChat);
+    historyToggle.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+    scrim.addEventListener('click', closeSidebar);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeSidebar();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeSidebar();
+    });
+
+    messageInput.addEventListener('input', resizeComposer);
+
+    messageInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        composer.requestSubmit();
       }
     });
 
-    setMode(mode);
-    renderIdeas();
+    composer.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendMessage();
+    });
+
+    renderAll();
+    resizeComposer();
+    scrollToBottom();
+    if (!activeId) messageInput.focus();
   </script>
 </body>
 </html>

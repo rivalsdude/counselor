@@ -109,3 +109,31 @@ test('uses the challenge instructions for challenge mode', async () => {
   assert.match(captured.messages[0].content, /Current task: Challenge the user's assumptions/);
   await close(openai.server);
 });
+
+test('includes earlier conversation turns when answering a follow-up', async () => {
+  let captured;
+  const openai = await listen(async (req, res) => {
+    captured = await readJson(req);
+    json(res, 200, { choices: [{ message: { content: 'A follow-up answer.' } }] });
+  });
+
+  process.env.OPENAI_BASE_URL = openai.url;
+  const { askAI } = require('../lib/ask-ai');
+
+  await askAI({
+    mode: 'question',
+    message: 'What if someone misses the deadline?',
+    history: [
+      { role: 'user', text: 'How much time should I leave for a group project?' },
+      { role: 'assistant', text: 'Leave about one to two weeks.' },
+    ],
+  });
+
+  assert.equal(captured.messages[1].role, 'user');
+  assert.equal(captured.messages[1].content, 'How much time should I leave for a group project?');
+  assert.equal(captured.messages[2].role, 'assistant');
+  assert.equal(captured.messages[2].content, 'Leave about one to two weeks.');
+  assert.equal(captured.messages[3].role, 'user');
+  assert.equal(captured.messages[3].content, 'What if someone misses the deadline?');
+  await close(openai.server);
+});

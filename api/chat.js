@@ -25,6 +25,7 @@ module.exports = async function handler(req, res) {
   const payload = bodyOf(req);
   const message = String(payload.message || '').trim();
   const mode = String(payload.mode || 'pros-cons');
+  const history = Array.isArray(payload.history) ? payload.history : [];
 
   if (!message) {
     res.status(400).json({ error: { message: 'Please type an idea or question first.' } });
@@ -32,7 +33,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const answer = await askAI({ mode, message });
+    const answer = await askAI({ mode, message, history });
     res.status(200).json({ answer });
   } catch (error) {
     // error.fix is written to the logs by lib/ai.js; the page only sees the message.
