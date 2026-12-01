@@ -111,13 +111,19 @@ function titleFrom(text) {
   return clean.length > 90 ? `${clean.slice(0, 87)}…` : clean;
 }
 
+function stripOldFrogSignoff(text) {
+  return text.replace(/\s*\n\s*Ribbit\.\s*🐸\s*$/i, '').trim();
+}
+
 function normalizeMessage(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const text = String(raw.text || '').trim();
+  const role = raw.role === 'assistant' ? 'assistant' : 'user';
+  const rawText = String(raw.text || '').trim();
+  const text = role === 'assistant' ? stripOldFrogSignoff(rawText) : rawText;
   if (!text) return null;
   return {
     id: String(raw.id || newId('msg')),
-    role: raw.role === 'assistant' ? 'assistant' : 'user',
+    role,
     text,
     mode: validMode(raw.mode),
     createdAt: isoOrNow(raw.createdAt),

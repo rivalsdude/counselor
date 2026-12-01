@@ -1,6 +1,6 @@
 'use strict';
 
-const { askAI } = require('../lib/ask-ai');
+const { askAI, SAFETY_MESSAGE } = require('../lib/ask-ai');
 
 function bodyOf(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const answer = await askAI({ mode, message, history });
-    res.status(200).json({ answer });
+    res.status(200).json({ answer, safety: answer === SAFETY_MESSAGE });
   } catch (error) {
     // error.fix is written to the logs by lib/ai.js; the page only sees the message.
     res.status(502).json({ error: { message: error.message } });

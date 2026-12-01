@@ -3,7 +3,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { askAI } = require('../lib/ask-ai');
+const { askAI, SAFETY_MESSAGE } = require('../lib/ask-ai');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -14,6 +14,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
 };
 
 function sendJson(res, status, payload) {
@@ -83,7 +84,7 @@ const server = http.createServer(async (req, res) => {
 
       try {
         const answer = await askAI({ mode, message, history });
-        return sendJson(res, 200, { answer });
+        return sendJson(res, 200, { answer, safety: answer === SAFETY_MESSAGE });
       } catch (error) {
         // error.fix is already in the log; the page only sees the message.
         return sendJson(res, 502, { error: { message: error.message } });

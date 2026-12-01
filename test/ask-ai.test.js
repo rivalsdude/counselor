@@ -63,7 +63,8 @@ test('sends the Thunderfrog instructions with every message', async () => {
     message: 'Start a dog-walking service.',
   });
 
-  assert.equal(answer, 'A balanced answer.\n\nRibbit. 🐸');
+  assert.equal(answer, 'A balanced answer.');
+  assert.doesNotMatch(answer, /Ribbit/i);
   assert.equal(captured.messages[0].role, 'system');
   assert.match(captured.messages[0].content, /You are Thunderfrog/);
   assert.match(captured.messages[0].content, /Do not blindly agree/);
@@ -130,7 +131,7 @@ test('uses the second opinion instructions and answer format', async () => {
     message: 'I want to spend my savings on a used camera to start a photo business.',
   });
 
-  assert.equal(answer, 'Here is my second opinion.\n\nRibbit. 🐸');
+  assert.equal(answer, 'Here is my second opinion.');
   assert.match(captured.messages[0].content, /Current task: Give a genuine second opinion/);
   assert.match(captured.messages[0].content, /whether you agree, partly agree, or disagree/);
   assert.match(captured.messages[0].content, /what is strong about the idea/);
