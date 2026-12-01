@@ -1,10 +1,12 @@
-# Counselor — project notes
+# Thunderfrog — project notes
 
 ## Run it
 Command: `./start.sh`
 Then open http://localhost:3000
 
 ## What is done
+- The app is named Thunderfrog.
+- Normal AI replies end with “Ribbit. 🐸”. The 988 safety reply stays serious.
 - The user can get an honest second opinion on an idea in its own mode.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
@@ -19,7 +21,7 @@ Then open http://localhost:3000
 - The main chat area has a dark background; the sidebar stays light for easy scanning.
 - The AI connects through getKey(). The key stays on the server and is never sent to the page.
 - OpenAI model: gpt-5.6-luna.
-- Safety: no medical, legal, or emergency advice. If someone might hurt themselves or someone else, Counselor shows 988 (call or text) and tells them to talk to a trusted adult right now.
+- Safety: no medical, legal, or emergency advice. If someone might hurt themselves or someone else, Thunderfrog shows 988 (call or text) and tells them to talk to a trusted adult right now.
 - Saves on this computer only for now.
 - The sample ideas are made up; no real people are used.
 - After each save point, push it to GitHub.
@@ -36,7 +38,7 @@ Then open http://localhost:3000
 - The user can use the AI without providing any personal information.
 
 ## What is next
-- Test Counselor with a few classmates and write down what confused them.
+- Test Thunderfrog with a few classmates and write down what confused them.
 - Add a real database so ideas can follow the user to another device.
 - Build the competition PDF (up to 10 pages) and the 4-minute demo video.
 - Aim to submit a few days before December 23, 2026.

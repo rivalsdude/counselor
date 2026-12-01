@@ -107,7 +107,7 @@ const server = http.createServer(async (req, res) => {
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
   server.listen(port, () => {
-    console.log(`Counselor is running at http://localhost:${port}`);
+    console.log(`Thunderfrog is running at http://localhost:${port}`);
   });
 }
 

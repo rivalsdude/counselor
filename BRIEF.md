@@ -1,4 +1,4 @@
-# Project brief: counselor
+# Project brief: thunderfrog
 
 ## The competition
 - I’m entering the Presidential SI Challenge (Standard Track), a national K–12 competition. My age group: Middle school (grades 6–8)

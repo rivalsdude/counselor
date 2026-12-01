@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Counselor — a second opinion that disagrees</title>
+  <title>Thunderfrog — a second opinion that disagrees</title>
   <style>
     :root {
       color-scheme: light;
@@ -931,9 +931,9 @@
     <aside id="sidebar" class="sidebar" aria-label="Conversation history">
       <div class="sidebar-top">
         <div class="brand">
-          <div class="mark" aria-hidden="true">C</div>
+          <div class="mark" aria-hidden="true">T</div>
           <div>
-            <h1>Counselor</h1>
+            <h1>Thunderfrog</h1>
             <p>Second opinion, not a yes-machine.</p>
           </div>
         </div>
@@ -971,7 +971,7 @@
         >☰</button>
 
         <div class="head-avatar" aria-hidden="true">
-          C
+          T
           <span class="status-dot"></span>
         </div>
 
@@ -987,7 +987,7 @@
       <p id="status" class="sr-only" aria-live="polite"></p>
 
       <footer class="composer-wrap">
-        <div class="mode-row" role="group" aria-label="Choose what Counselor should do">
+        <div class="mode-row" role="group" aria-label="Choose what Thunderfrog should do">
           <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true">Pros &amp; cons</button>
           <button type="button" class="mode-chip" data-mode="second-opinion" aria-pressed="false">Second opinion</button>
           <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false">Challenge my assumptions</button>
@@ -996,7 +996,7 @@
         </div>
 
         <form id="composer" class="composer">
-          <label class="sr-only" for="message">Message Counselor</label>
+          <label class="sr-only" for="message">Message Thunderfrog</label>
           <textarea
             id="message"
             name="message"
@@ -1207,7 +1207,7 @@
       sendButton.disabled = busy;
       sendLabel.textContent = busy ? 'Thinking…' : 'Send';
       composerHint.textContent = busy
-        ? 'Counselor is thinking…'
+        ? 'Thunderfrog is thinking…'
         : 'Enter to send · Shift + Enter for a new line';
     }
 
@@ -1218,8 +1218,8 @@
         ? `${conversation.messages.length} message${conversation.messages.length === 1 ? '' : 's'} · Saved on this computer`
         : 'A second opinion that isn’t afraid to disagree.';
       document.title = conversation
-        ? `${conversation.title} — Counselor`
-        : 'Counselor — a second opinion that disagrees';
+        ? `${conversation.title} — Thunderfrog`
+        : 'Thunderfrog — a second opinion that disagrees';
     }
 
     function renderSidebar() {
@@ -1255,7 +1255,7 @@
         const preview = document.createElement('span');
         preview.className = 'conversation-preview';
         const last = conversation.messages[conversation.messages.length - 1];
-        const who = last && last.role === 'assistant' ? 'Counselor: ' : 'You: ';
+        const who = last && last.role === 'assistant' ? 'Thunderfrog: ' : 'You: ';
         preview.textContent = last
           ? `${who}${last.text.replace(/\s+/g, ' ')}`
           : 'No messages yet';
@@ -1314,7 +1314,7 @@
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = message.role === 'user' ? 'Y' : 'C';
+      avatar.textContent = message.role === 'user' ? 'Y' : 'T';
 
       const body = document.createElement('div');
       body.className = 'message-body';
@@ -1324,7 +1324,7 @@
 
       const name = document.createElement('span');
       name.className = 'message-name';
-      name.textContent = message.role === 'user' ? 'You' : 'Counselor';
+      name.textContent = message.role === 'user' ? 'You' : 'Thunderfrog';
 
       const time = document.createElement('time');
       time.className = 'message-time';
@@ -1353,12 +1353,12 @@
     function typingNode() {
       const row = document.createElement('article');
       row.className = 'message-row assistant typing';
-      row.setAttribute('aria-label', 'Counselor is thinking');
+      row.setAttribute('aria-label', 'Thunderfrog is thinking');
 
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = 'C';
+      avatar.textContent = 'T';
 
       const body = document.createElement('div');
       body.className = 'message-body';
@@ -1368,7 +1368,7 @@
 
       const name = document.createElement('span');
       name.className = 'message-name';
-      name.textContent = 'Counselor';
+      name.textContent = 'Thunderfrog';
 
       const thinking = document.createElement('span');
       thinking.className = 'message-time';
@@ -1394,7 +1394,7 @@
       card.setAttribute('role', 'alert');
 
       const title = document.createElement('strong');
-      title.textContent = 'Counselor could not answer.';
+      title.textContent = 'Thunderfrog could not answer.';
 
       const copy = document.createElement('p');
       copy.textContent = text;
@@ -1424,7 +1424,7 @@
 
       const copy = document.createElement('p');
       copy.textContent =
-        'Describe an idea or ask a question. Counselor will give you an honest second opinion, show both sides, challenge weak spots, and name the risks before you commit.';
+        'Describe an idea or ask a question. Thunderfrog will give you an honest second opinion, show both sides, challenge weak spots, and name the risks before you commit.';
 
       const starters = document.createElement('div');
       starters.className = 'starters';
@@ -1571,7 +1571,7 @@
       });
 
       if (!saved) {
-        error = { conversationId: activeId, message: 'Counselor could not save this message.' };
+        error = { conversationId: activeId, message: 'Thunderfrog could not save this message.' };
         renderMessages();
         return;
       }
@@ -1586,7 +1586,7 @@
       resizeComposer();
       renderAll();
       scrollToBottom();
-      status.textContent = 'Counselor is thinking.';
+      status.textContent = 'Thunderfrog is thinking.';
 
       try {
         const response = await fetch('/api/chat', {
@@ -1605,11 +1605,11 @@
         if (!response.ok || (data && data.error)) {
           throw new Error(
             (data && data.error && data.error.message) ||
-              'Counselor could not answer right now.'
+              'Thunderfrog could not answer right now.'
           );
         }
         if (!data || !data.answer) {
-          throw new Error('Counselor sent an empty answer.');
+          throw new Error('Thunderfrog sent an empty answer.');
         }
 
         addMessage({
@@ -1618,14 +1618,14 @@
           text: data.answer,
           mode: usedMode,
         });
-        status.textContent = 'Counselor replied.';
+        status.textContent = 'Thunderfrog replied.';
       } catch (problem) {
         const friendly =
           problem instanceof TypeError
             ? 'I could not reach the server. Please check your internet connection and try again.'
             : problem.message;
         error = { conversationId, message: friendly };
-        status.textContent = `Counselor could not answer. ${friendly}`;
+        status.textContent = `Thunderfrog could not answer. ${friendly}`;
       } finally {
         busy = false;
         pendingConversationId = null;
