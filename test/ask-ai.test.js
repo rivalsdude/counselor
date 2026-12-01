@@ -67,7 +67,11 @@ test('sends the Counselor instructions with every message', async () => {
   assert.equal(captured.messages[0].role, 'system');
   assert.match(captured.messages[0].content, /Do not blindly agree/);
   assert.match(captured.messages[0].content, /988/);
+  assert.match(captured.messages[0].content, /Start with one sentence that says how good or bad/);
+  assert.match(captured.messages[0].content, /Give a short list of pros and cons/);
+  assert.match(captured.messages[0].content, /End with one sentence/);
   assert.match(captured.messages[0].content, /Current task: Give a balanced pros and cons list/);
+  assert.match(captured.messages[0].content, /Include at least two pros and two cons/);
   assert.equal(captured.messages[1].role, 'user');
   assert.equal(captured.messages[1].content, 'Start a dog-walking service.');
 
