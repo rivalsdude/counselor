@@ -10,8 +10,9 @@ Then open http://localhost:3000
 - Normal AI replies play the first 0.5 seconds of a frog croak when they finish. The 988 safety reply stays silent.
 - The frog sound has a volume button (100%, 75%, 50%, 25%) and a Sound on/off button. Settings save on this computer.
 - The user can get an honest second opinion on an idea in its own mode.
-- Analysis mode checks logical reasoning, supporting evidence, missing information, potential risks, and alternative perspectives before a decision.
+- Analysis mode identifies the main claim, evaluates logic, checks evidence, finds weaknesses, considers alternatives, and gives improvements.
 - Analysis starts with one verdict: AGREE, DISAGREE, or UNCERTAIN.
+- Analysis ends with a five-category report: Logic, Evidence, Perspective, Assumptions, and Improvement.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
 - MVP 2: the user can ask the AI to challenge their assumptions about a plan.

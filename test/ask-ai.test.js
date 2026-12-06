@@ -116,7 +116,7 @@ test('uses the challenge instructions for challenge mode', async () => {
   await close(openai.server);
 });
 
-test('uses the analysis instructions for the five decision checks', async () => {
+test('uses the analysis instructions for the six thinking steps and report', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
     captured = await readJson(req);
@@ -133,11 +133,19 @@ test('uses the analysis instructions for the five decision checks', async () => 
 
   assert.equal(answer, 'Here is the analysis.');
   assert.match(captured.messages[0].content, /Current task: Analyze the user's idea as a decision/);
-  assert.match(captured.messages[0].content, /Logical reasoning/);
-  assert.match(captured.messages[0].content, /Supporting evidence/);
-  assert.match(captured.messages[0].content, /Missing information/);
-  assert.match(captured.messages[0].content, /Potential risks/);
-  assert.match(captured.messages[0].content, /Alternative perspectives/);
+  assert.match(captured.messages[0].content, /Identify the main claim/);
+  assert.match(captured.messages[0].content, /Evaluate logic/);
+  assert.match(captured.messages[0].content, /Check evidence/);
+  assert.match(captured.messages[0].content, /Find weaknesses/);
+  assert.match(captured.messages[0].content, /Consider alternatives/);
+  assert.match(captured.messages[0].content, /Give improvements/);
+  assert.match(captured.messages[0].content, /Analysis report/);
+  assert.match(captured.messages[0].content, /do not shorten or rename the labels/);
+  assert.match(captured.messages[0].content, /How well the argument is structured/);
+  assert.match(captured.messages[0].content, /Quality of supporting information/);
+  assert.match(captured.messages[0].content, /Whether alternatives were considered/);
+  assert.match(captured.messages[0].content, /Whether unsupported assumptions exist/);
+  assert.match(captured.messages[0].content, /How the argument could be strengthened/);
   assert.match(captured.messages[0].content, /Begin with exactly one verdict/);
   assert.match(captured.messages[0].content, /AGREE if the user's idea is reasonably supported/);
   assert.match(captured.messages[0].content, /DISAGREE if there are meaningful weaknesses/);
