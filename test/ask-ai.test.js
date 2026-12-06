@@ -116,6 +116,37 @@ test('uses the challenge instructions for challenge mode', async () => {
   await close(openai.server);
 });
 
+test('uses the analysis instructions for the five decision checks', async () => {
+  let captured;
+  const openai = await listen(async (req, res) => {
+    captured = await readJson(req);
+    json(res, 200, { choices: [{ message: { content: 'Here is the analysis.' } }] });
+  });
+
+  process.env.OPENAI_BASE_URL = openai.url;
+  const { askAI } = require('../lib/ask-ai');
+
+  const answer = await askAI({
+    mode: 'analysis',
+    message: 'I want to start a weekend dog-walking service.',
+  });
+
+  assert.equal(answer, 'Here is the analysis.');
+  assert.match(captured.messages[0].content, /Current task: Analyze the user's idea as a decision/);
+  assert.match(captured.messages[0].content, /Logical reasoning/);
+  assert.match(captured.messages[0].content, /Supporting evidence/);
+  assert.match(captured.messages[0].content, /Missing information/);
+  assert.match(captured.messages[0].content, /Potential risks/);
+  assert.match(captured.messages[0].content, /Alternative perspectives/);
+  assert.match(captured.messages[0].content, /Begin with exactly one verdict/);
+  assert.match(captured.messages[0].content, /AGREE if the user's idea is reasonably supported/);
+  assert.match(captured.messages[0].content, /DISAGREE if there are meaningful weaknesses/);
+  assert.match(captured.messages[0].content, /UNCERTAIN if there is not enough information/);
+  assert.match(captured.messages[0].content, /Verdict: AGREE/);
+  assert.match(captured.messages[0].content, /never invent evidence, statistics, or sources/);
+  await close(openai.server);
+});
+
 test('uses the second opinion instructions and answer format', async () => {
   let captured;
   const openai = await listen(async (req, res) => {

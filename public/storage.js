@@ -3,7 +3,14 @@
 const STORAGE_KEY = 'counselor.conversations.v1';
 const LEGACY_KEY = 'counselor.ideas.v1';
 const SOUND_KEY = 'thunderfrog.sound.v1';
-const MODE_KEYS = new Set(['pros-cons', 'second-opinion', 'challenge', 'risks', 'question']);
+const MODE_KEYS = new Set([
+  'pros-cons',
+  'second-opinion',
+  'challenge',
+  'analysis',
+  'risks',
+  'question',
+]);
 
 const SAMPLE_CONVERSATIONS = [
   {
