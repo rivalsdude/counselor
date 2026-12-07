@@ -10,7 +10,7 @@ Then open http://localhost:3000
 - Normal AI replies play the first 0.5 seconds of a frog croak when they finish. The 988 safety reply stays silent.
 - The frog sound has a volume button (100%, 75%, 50%, 25%) and a Sound on/off button. Settings save on this computer.
 - The user can get an honest second opinion on an idea in its own mode.
-- Analysis mode identifies the main claim, evaluates logic, checks evidence, finds weaknesses, considers alternatives, and gives improvements.
+- Analysis mode evaluates logic, checks evidence, finds weaknesses, considers alternatives, and gives improvements. It skips a separate main-claim section.
 - Analysis starts with one verdict: AGREE, DISAGREE, or UNCERTAIN.
 - Analysis ends with a five-category report: Logic, Evidence, Perspective, Assumptions, and Improvement.
 - Analysis keeps replies short: one sentence per step and a brief report. The app adds the full “What it measures” labels to the report.
