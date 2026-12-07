@@ -649,6 +649,57 @@
       border-bottom-right-radius: 5px;
     }
 
+    .analysis-report {
+      margin-top: 12px;
+      padding: 10px 12px 7px;
+      border: 1px solid var(--chat-line);
+      border-radius: 12px;
+      background: rgba(160, 193, 185, 0.08);
+      white-space: normal;
+    }
+
+    .analysis-report-title {
+      margin: 0 0 4px;
+      color: var(--ash-grey);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .analysis-report-row {
+      padding: 7px 0;
+      border-top: 1px solid var(--chat-line);
+    }
+
+    .analysis-report-row:first-of-type { border-top: 0; }
+
+    .analysis-report-category {
+      display: block;
+      color: var(--chat-text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .analysis-report-measure {
+      display: block;
+      color: var(--chat-muted);
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .analysis-report-note {
+      margin: 3px 0 0;
+      color: var(--chat-text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .analysis-report-next {
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+
     .typing-bubble {
       display: flex;
       align-items: center;
@@ -1464,6 +1515,86 @@
       return image;
     }
 
+    const ANALYSIS_REPORT_ROWS = [
+      ['logic', 'Logic', 'How well the argument is structured'],
+      ['evidence', 'Evidence', 'Quality of supporting information'],
+      ['perspective', 'Perspective', 'Whether alternatives were considered'],
+      ['assumptions', 'Assumptions', 'Whether unsupported assumptions exist'],
+      ['improvement', 'Improvement', 'How the argument could be strengthened'],
+    ];
+
+    function renderMessageText(bubble, text) {
+      const marker = /(?:^|\n)[ \t]*Analysis report[ \t]*:?[ \t]*(?:\n|$)/i.exec(text);
+      if (!marker) {
+        bubble.textContent = text;
+        return;
+      }
+
+      const before = text.slice(0, marker.index).trim();
+      const afterMarker = text.slice(marker.index + marker[0].length);
+      const lines = afterMarker.split('\n');
+      const rows = new Map();
+      let lastRow = -1;
+
+      lines.forEach((line, index) => {
+        const match = /^\s*(?:[-*]\s*)?(Logic|Evidence|Perspective|Assumptions|Improvement)\s*[:\u2014\u2013-]\s*(.+?)\s*$/i.exec(line);
+        if (!match) return;
+        const key = match[1].toLowerCase();
+        if (!rows.has(key)) rows.set(key, match[2]);
+        lastRow = index;
+      });
+
+      if (lastRow < 0 || rows.size < ANALYSIS_REPORT_ROWS.length) {
+        bubble.textContent = text;
+        return;
+      }
+
+      if (before) bubble.append(document.createTextNode(before));
+
+      const report = document.createElement('div');
+      report.className = 'analysis-report';
+      report.setAttribute('role', 'group');
+      report.setAttribute('aria-label', 'Analysis report');
+
+      const title = document.createElement('p');
+      title.className = 'analysis-report-title';
+      title.textContent = 'Analysis report';
+      report.append(title);
+
+      ANALYSIS_REPORT_ROWS.forEach(([key, label, measure]) => {
+        const row = document.createElement('div');
+        row.className = 'analysis-report-row';
+
+        const category = document.createElement('span');
+        category.className = 'analysis-report-category';
+        category.textContent = label;
+
+        const measureNode = document.createElement('span');
+        measureNode.className = 'analysis-report-measure';
+        measureNode.textContent = measure;
+
+        const escapedMeasure = measure.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const note = document.createElement('p');
+        note.className = 'analysis-report-note';
+        note.textContent = String(rows.get(key))
+          .replace(new RegExp(`^${escapedMeasure}\\s*[:\\u2014\\u2013-]\\s*`, 'i'), '')
+          .trim();
+
+        row.append(category, measureNode, note);
+        report.append(row);
+      });
+
+      bubble.append(report);
+
+      const after = lines.slice(lastRow + 1).join('\n').trim();
+      if (after) {
+        const next = document.createElement('div');
+        next.className = 'analysis-report-next';
+        next.textContent = after;
+        bubble.append(next);
+      }
+    }
+
     function messageNode(message) {
       const row = document.createElement('article');
       row.className = `message-row ${message.role}`;
@@ -1501,7 +1632,8 @@
 
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
-      bubble.textContent = message.text;
+      if (message.role === 'assistant') renderMessageText(bubble, message.text);
+      else bubble.textContent = message.text;
 
       body.append(meta, bubble);
       row.append(avatar, body);

@@ -13,6 +13,7 @@ Then open http://localhost:3000
 - Analysis mode identifies the main claim, evaluates logic, checks evidence, finds weaknesses, considers alternatives, and gives improvements.
 - Analysis starts with one verdict: AGREE, DISAGREE, or UNCERTAIN.
 - Analysis ends with a five-category report: Logic, Evidence, Perspective, Assumptions, and Improvement.
+- Analysis keeps replies short: one sentence per step and a brief report. The app adds the full “What it measures” labels to the report.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
 - MVP 2: the user can ask the AI to challenge their assumptions about a plan.
