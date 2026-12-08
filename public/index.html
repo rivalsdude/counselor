@@ -582,6 +582,23 @@
       object-fit: contain;
     }
 
+    @keyframes avatar-wobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-14deg); }
+      40% { transform: rotate(11deg); }
+      60% { transform: rotate(-8deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .avatar.wobble {
+      animation: avatar-wobble 640ms ease-in-out;
+      transform-origin: 50% 85%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar.wobble { animation: none; }
+    }
+
     .message-row.user .avatar {
       background: var(--pacific-blue);
       color: var(--midnight-violet);
@@ -1359,6 +1376,16 @@
       }
     }
 
+    function wobbleLatestReplyAvatar() {
+      const avatars = messagesBox.querySelectorAll('.message-row.assistant .avatar');
+      const avatar = avatars[avatars.length - 1];
+      if (!avatar) return;
+      avatar.classList.remove('wobble');
+      void avatar.offsetWidth;
+      avatar.classList.add('wobble');
+      window.setTimeout(() => avatar.classList.remove('wobble'), 700);
+    }
+
     function renderSoundControls() {
       frogSound.volume = soundVolume;
       soundToggle.textContent = soundEnabled ? 'Sound on' : 'Sound off';
@@ -1925,7 +1952,10 @@
         renderAll();
         scrollToBottom();
         messageInput.focus();
-        if (shouldPlayFrogSound) playFrogSound();
+        if (shouldPlayFrogSound) {
+          playFrogSound();
+          wobbleLatestReplyAvatar();
+        }
       }
     }
 
