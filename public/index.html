@@ -1280,8 +1280,8 @@
     });
 
     let conversations = listConversations();
-    let activeId = conversations[0]?.id || null;
-    let mode = activeId ? conversations[0].mode : 'pros-cons';
+    let activeId = null;
+    let mode = 'pros-cons';
     let busy = false;
     let pendingConversationId = null;
     let error = null;

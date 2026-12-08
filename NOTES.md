@@ -25,6 +25,7 @@ Then open http://localhost:3000
 - The app starts with four made-up sample conversations; no real people are used.
 - The main page is a chat: messages show timestamps, day dividers, avatars, and a typing indicator.
 - Previous conversations are listed in the left sidebar. Click one to reopen it.
+- Opening or reloading the app starts on a new conversation page; saved conversations stay in the sidebar.
 - The main chat area has a dark background; the sidebar stays light for easy scanning.
 - The AI connects through getKey(). The key stays on the server and is never sent to the page.
 - OpenAI model: gpt-5.6-luna.
