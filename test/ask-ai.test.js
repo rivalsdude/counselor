@@ -116,7 +116,7 @@ test('uses the challenge instructions for challenge mode', async () => {
   await close(openai.server);
 });
 
-test('uses the analysis instructions without numbered step labels', async () => {
+test('uses the analysis instructions for the four thinking steps and report', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
     captured = await readJson(req);
@@ -136,22 +136,25 @@ test('uses the analysis instructions without numbered step labels', async () => 
   assert.doesNotMatch(captured.messages[0].content, /Identify the main claim/);
   assert.doesNotMatch(captured.messages[0].content, /Evaluate logic/);
   assert.match(captured.messages[0].content, /After the verdict, write one short sentence/);
-  assert.match(captured.messages[0].content, /Do not add a heading, number, bullet, or label for that sentence/);
-  assert.match(captured.messages[0].content, /four more short sentences in this order: evidence, weaknesses, alternatives, improvements/);
-  assert.match(captured.messages[0].content, /Do not add numbers, bullets, headings, or labels/);
-  assert.match(captured.messages[0].content, /do not write the phrases "Check evidence", "Find weaknesses", "Consider alternatives", or "Give improvements"/);
+  assert.match(captured.messages[0].content, /Do not add a heading for that sentence/);
+  assert.match(captured.messages[0].content, /Check evidence/);
+  assert.match(captured.messages[0].content, /Find weaknesses/);
+  assert.match(captured.messages[0].content, /Consider alternatives/);
+  assert.match(captured.messages[0].content, /Give improvements/);
   assert.match(captured.messages[0].content, /Analysis report/);
   assert.match(captured.messages[0].content, /Keep the whole reply under about 950 characters/);
   assert.match(captured.messages[0].content, /12 words or fewer/);
   assert.match(captured.messages[0].content, /7 words or fewer/);
-  assert.match(captured.messages[0].content, /do not repeat details from the sentences above/);
+  assert.match(captured.messages[0].content, /do not repeat details from the four steps/);
   assert.match(captured.messages[0].content, /Do not explain what each category measures/);
   assert.match(captured.messages[0].content, /- Logic: short assessment/);
   assert.match(captured.messages[0].content, /- Improvement: short assessment/);
   assert.match(captured.messages[0].content, /Begin with exactly one verdict/);
-  assert.match(captured.messages[0].content, /AGREE if the user's idea is reasonably supported/);
+  assert.match(captured.messages[0].content, /AGREE only if the user's idea is reasonably supported by specific facts they gave/);
+  assert.match(captured.messages[0].content, /their location, where and how they will sell, their costs, and evidence of demand/);
   assert.match(captured.messages[0].content, /DISAGREE if there are meaningful weaknesses/);
-  assert.match(captured.messages[0].content, /UNCERTAIN if there is not enough information/);
+  assert.match(captured.messages[0].content, /UNCERTAIN if any of those key facts are missing/);
+  assert.match(captured.messages[0].content, /Never guess or assume missing details/);
   assert.match(captured.messages[0].content, /Verdict: AGREE/);
   assert.match(captured.messages[0].content, /never invent evidence, statistics, or sources/);
   await close(openai.server);
