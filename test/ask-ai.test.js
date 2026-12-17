@@ -116,7 +116,7 @@ test('uses the challenge instructions for challenge mode', async () => {
   await close(openai.server);
 });
 
-test('uses the analysis instructions for the four thinking steps and report', async () => {
+test('uses the analysis instructions with numbered unlabeled points and report', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
     captured = await readJson(req);
@@ -137,15 +137,19 @@ test('uses the analysis instructions for the four thinking steps and report', as
   assert.doesNotMatch(captured.messages[0].content, /Evaluate logic/);
   assert.match(captured.messages[0].content, /After the verdict, write one short sentence/);
   assert.match(captured.messages[0].content, /Do not add a heading for that sentence/);
-  assert.match(captured.messages[0].content, /Check evidence/);
-  assert.match(captured.messages[0].content, /Find weaknesses/);
-  assert.match(captured.messages[0].content, /Consider alternatives/);
-  assert.match(captured.messages[0].content, /Give improvements/);
+  assert.match(captured.messages[0].content, /four numbered lines in this order: evidence, weaknesses, alternatives, improvements/);
+  assert.match(captured.messages[0].content, /Start each line with only the number and a period/);
+  assert.match(captured.messages[0].content, /Do not write step names, headings, or labels such as "Check evidence", "Find weaknesses", "Consider alternatives", or "Give improvements"/);
+  assert.match(captured.messages[0].content, /write only the number and the explanation/);
+  assert.match(captured.messages[0].content, /what evidence supports the idea and what is missing/);
+  assert.match(captured.messages[0].content, /main contradiction, gap, or unsupported assumption/);
+  assert.match(captured.messages[0].content, /two other ways to look at the decision/);
+  assert.match(captured.messages[0].content, /2-3 specific actions the user could take/);
   assert.match(captured.messages[0].content, /Analysis report/);
   assert.match(captured.messages[0].content, /Keep the whole reply under about 950 characters/);
   assert.match(captured.messages[0].content, /12 words or fewer/);
   assert.match(captured.messages[0].content, /7 words or fewer/);
-  assert.match(captured.messages[0].content, /do not repeat details from the four steps/);
+  assert.match(captured.messages[0].content, /do not repeat details from the numbered lines/);
   assert.match(captured.messages[0].content, /Do not explain what each category measures/);
   assert.match(captured.messages[0].content, /- Logic: short assessment/);
   assert.match(captured.messages[0].content, /- Improvement: short assessment/);

@@ -15,7 +15,8 @@ Then open http://localhost:3000
 - Analysis starts with one verdict: AGREE, DISAGREE, or UNCERTAIN.
 - Analysis chooses UNCERTAIN when key selling details (location, sales method, costs, demand) are missing.
 - Analysis ends with a five-category report: Logic, Evidence, Perspective, Assumptions, and Improvement.
-- Analysis keeps replies short: one sentence per step and a brief report. The app adds the full “What it measures” labels to the report.
+- Analysis uses four numbered lines without step names or headings like “Check evidence”; each line contains only the number and one short explanation sentence.
+- Analysis keeps replies short: one sentence per numbered line and a brief report. The app adds the full “What it measures” labels to the report.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
 - MVP 2: the user can ask the AI to challenge their assumptions about a plan.
