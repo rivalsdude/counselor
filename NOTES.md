@@ -11,12 +11,19 @@ Then open http://localhost:3000
 - The frog avatar beside a normal reply wobbles briefly after it finishes. The 988 safety reply does not wobble.
 - The frog sound has a volume button (100%, 75%, 50%, 25%) and a Sound on/off button. Settings save on this computer.
 - The user can get an honest second opinion on an idea in its own mode.
+- Reasoning standards: agree when the reasoning is strong, never disagree just to disagree, and disagree respectfully when reasoning is weak or evidence is missing. Thunderfrog explains why, names logical fallacies and unsupported assumptions, separates facts, opinions, and assumptions, admits when information is insufficient, and never invents facts or evidence.
 - Analysis mode evaluates logic, checks evidence, finds weaknesses, considers alternatives, and gives improvements. It skips a separate main-claim section.
 - Analysis starts with one verdict: AGREE, DISAGREE, or UNCERTAIN.
 - Analysis chooses UNCERTAIN when key selling details (location, sales method, costs, demand) are missing.
-- Analysis ends with a five-category report: Logic, Evidence, Perspective, Assumptions, and Improvement.
-- Analysis uses four numbered lines without step names or headings like “Check evidence”; each line contains only the number and one short explanation sentence.
-- Analysis keeps replies short: one sentence per numbered line and a brief report. The app adds the full “What it measures” labels to the report.
+- Analysis uses four numbered lines without step names or headings like “Check evidence”; each line contains only the number and one short explanation sentence. The answer before the Thinking Report stays under about 800 characters.
+- Analysis and Challenge end with a Thinking Report card. The model writes it after the normal reply; the app formats it.
+- Thinking Report confidence is only High, Medium, or Low, with a reason based on the facts given. It says what supports the conclusion, what is missing, and what could change it, and never gives a confidence percentage.
+- Thinking Report reasoning quality uses a 1–5 rubric explained on every score: 5 Strong, 4 Mostly strong, 3 Mixed, 2 Weak, 1 Unsupported. It is labeled a rubric-based judgment, not a scientific measurement.
+- Thinking Report also includes Strengths, Weaknesses, Hidden assumptions, Logical reasoning, Alternative perspectives, and Suggestions. The model keeps each report line to 12 words or fewer.
+- Challenge mode lists 3–5 assumptions, why each might be wrong, and one small test for each, then adds the Thinking Report.
+- Older saved Analysis messages with the five-category “Analysis report” (Logic, Evidence, Perspective, Assumptions, Improvement) still render with the old card.
+- The home screen has six clickable example prompts, one per mode, including “Challenge my opinion about school uniforms.”, “Analyze my argument: school should start later.”, and “What am I overlooking in this decision?” Clicking a card picks its mode and loads the prompt into the message box.
+- A help line under the mode buttons explains what the selected mode does. The active mode button is filled in cream, and the layout adjusts cleanly for desktop and phone screens.
 - The second opinion starts with agree, partly agree, or disagree, then lists strong points, pushback, and a next step.
 - MVP 1: the user can ask for a list of pros and cons for an idea.
 - MVP 2: the user can ask the AI to challenge their assumptions about a plan.

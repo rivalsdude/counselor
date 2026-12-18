@@ -68,12 +68,20 @@ test('sends the Thunderfrog instructions with every message', async () => {
   assert.equal(captured.messages[0].role, 'system');
   assert.match(captured.messages[0].content, /You are Thunderfrog/);
   assert.match(captured.messages[0].content, /Do not blindly agree/);
+  assert.match(captured.messages[0].content, /Never disagree just for the sake of disagreeing/);
+  assert.match(captured.messages[0].content, /Agree when the user's reasoning is strong/);
+  assert.match(captured.messages[0].content, /Disagree respectfully when the reasoning is weak/);
+  assert.match(captured.messages[0].content, /Identify logical fallacies/);
+  assert.match(captured.messages[0].content, /Distinguish facts, opinions, and assumptions/);
+  assert.match(captured.messages[0].content, /Admit when you do not have enough information/);
+  assert.match(captured.messages[0].content, /Do not invent specific statistics, names, or sources/);
   assert.match(captured.messages[0].content, /988/);
   assert.match(captured.messages[0].content, /Start with one sentence that says how good or bad/);
   assert.match(captured.messages[0].content, /Give a short list of pros and cons/);
   assert.match(captured.messages[0].content, /End with one sentence/);
   assert.match(captured.messages[0].content, /Current task: Give a balanced pros and cons list/);
   assert.match(captured.messages[0].content, /Include at least two pros and two cons/);
+  assert.doesNotMatch(captured.messages[0].content, /Thinking report/);
   assert.equal(captured.messages[1].role, 'user');
   assert.equal(captured.messages[1].content, 'Start a dog-walking service.');
 
@@ -97,7 +105,7 @@ test('returns the safety message for a crisis message without calling OpenAI', a
   await close(openai.server);
 });
 
-test('uses the challenge instructions for challenge mode', async () => {
+test('uses the challenge instructions and Thinking Report rules', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
     captured = await readJson(req);
@@ -113,10 +121,30 @@ test('uses the challenge instructions for challenge mode', async () => {
   });
 
   assert.match(captured.messages[0].content, /Current task: Challenge the user's assumptions/);
+  assert.match(captured.messages[0].content, /Name 3 to 5 assumptions/);
+  assert.match(captured.messages[0].content, /All 11 report lines are required: do not skip, merge, or rename any line/);
+  assert.match(captured.messages[0].content, /End with a section called "Thinking report" and write nothing after it/);
+  assert.match(captured.messages[0].content, /Confidence: High, Medium, or Low/);
+  assert.match(captured.messages[0].content, /Reasoning quality: a number from 1 to 5 followed by \/5/);
+  assert.match(captured.messages[0].content, /Always include the numeric Reasoning quality score/);
+  assert.match(captured.messages[0].content, /Strengths:/);
+  assert.match(captured.messages[0].content, /Weaknesses:/);
+  assert.match(captured.messages[0].content, /Hidden assumptions:/);
+  assert.match(captured.messages[0].content, /Logical reasoning:/);
+  assert.match(captured.messages[0].content, /Alternative perspectives:/);
+  assert.match(captured.messages[0].content, /Suggestions:/);
+  assert.match(captured.messages[0].content, /What supports it:/);
+  assert.match(captured.messages[0].content, /What is missing:/);
+  assert.match(captured.messages[0].content, /What could change it:/);
+  assert.match(captured.messages[0].content, /5 = Strong, 4 = Mostly strong, 3 = Mixed, 2 = Weak, 1 = Unsupported/);
+  assert.match(captured.messages[0].content, /rubric-based judgment, not a scientific measurement/);
+  assert.match(captured.messages[0].content, /Never give confidence percentages/);
+  assert.match(captured.messages[0].content, /Keep each report line to 12 words or fewer/);
+  assert.doesNotMatch(captured.messages[0].content, /Analysis report/);
   await close(openai.server);
 });
 
-test('uses the analysis instructions with numbered unlabeled points and report', async () => {
+test('uses the analysis instructions with numbered unlabeled points and Thinking Report', async () => {
   let captured;
   const openai = await listen(async (req, res) => {
     captured = await readJson(req);
@@ -145,14 +173,9 @@ test('uses the analysis instructions with numbered unlabeled points and report',
   assert.match(captured.messages[0].content, /main contradiction, gap, or unsupported assumption/);
   assert.match(captured.messages[0].content, /two other ways to look at the decision/);
   assert.match(captured.messages[0].content, /2-3 specific actions the user could take/);
-  assert.match(captured.messages[0].content, /Analysis report/);
-  assert.match(captured.messages[0].content, /Keep the whole reply under about 950 characters/);
+  assert.match(captured.messages[0].content, /Keep your answer before the Thinking report under about 800 characters/);
   assert.match(captured.messages[0].content, /12 words or fewer/);
-  assert.match(captured.messages[0].content, /7 words or fewer/);
-  assert.match(captured.messages[0].content, /do not repeat details from the numbered lines/);
-  assert.match(captured.messages[0].content, /Do not explain what each category measures/);
-  assert.match(captured.messages[0].content, /- Logic: short assessment/);
-  assert.match(captured.messages[0].content, /- Improvement: short assessment/);
+  assert.match(captured.messages[0].content, /Then write one short sentence naming the best next step/);
   assert.match(captured.messages[0].content, /Begin with exactly one verdict/);
   assert.match(captured.messages[0].content, /AGREE only if the user's idea is reasonably supported by specific facts they gave/);
   assert.match(captured.messages[0].content, /their location, where and how they will sell, their costs, and evidence of demand/);
@@ -161,6 +184,24 @@ test('uses the analysis instructions with numbered unlabeled points and report',
   assert.match(captured.messages[0].content, /Never guess or assume missing details/);
   assert.match(captured.messages[0].content, /Verdict: AGREE/);
   assert.match(captured.messages[0].content, /never invent evidence, statistics, or sources/);
+  assert.match(captured.messages[0].content, /All 11 report lines are required: do not skip, merge, or rename any line/);
+  assert.match(captured.messages[0].content, /End with a section called "Thinking report" and write nothing after it/);
+  assert.match(captured.messages[0].content, /Confidence: High, Medium, or Low/);
+  assert.match(captured.messages[0].content, /Reasoning quality: a number from 1 to 5 followed by \/5/);
+  assert.match(captured.messages[0].content, /Always include the numeric Reasoning quality score/);
+  assert.match(captured.messages[0].content, /Strengths:/);
+  assert.match(captured.messages[0].content, /Weaknesses:/);
+  assert.match(captured.messages[0].content, /Hidden assumptions:/);
+  assert.match(captured.messages[0].content, /Logical reasoning:/);
+  assert.match(captured.messages[0].content, /Alternative perspectives:/);
+  assert.match(captured.messages[0].content, /Suggestions:/);
+  assert.match(captured.messages[0].content, /What supports it:/);
+  assert.match(captured.messages[0].content, /What is missing:/);
+  assert.match(captured.messages[0].content, /What could change it:/);
+  assert.match(captured.messages[0].content, /5 = Strong, 4 = Mostly strong, 3 = Mixed, 2 = Weak, 1 = Unsupported/);
+  assert.match(captured.messages[0].content, /rubric-based judgment, not a scientific measurement/);
+  assert.match(captured.messages[0].content, /Never give confidence percentages/);
+  assert.doesNotMatch(captured.messages[0].content, /Analysis report/);
   await close(openai.server);
 });
 
@@ -186,6 +227,7 @@ test('uses the second opinion instructions and answer format', async () => {
   assert.match(captured.messages[0].content, /what you would push back on/);
   assert.match(captured.messages[0].content, /one thing the user may have missed/);
   assert.match(captured.messages[0].content, /do not just repeat the idea or agree automatically/);
+  assert.doesNotMatch(captured.messages[0].content, /Thinking report/);
   await close(openai.server);
 });
 

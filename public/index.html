@@ -35,6 +35,7 @@
       --chat-line: rgba(244, 232, 193, 0.16);
       --chat-muted: #bcafc4;
       --chat-text: #f4e8c1;
+      --report-value: #e7dce9;
     }
 
     * { box-sizing: border-box; }
@@ -49,11 +50,20 @@
         radial-gradient(circle at bottom right, rgba(112, 105, 147, 0.12), transparent 30rem),
         var(--paper);
       color: var(--ink);
-      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     button, textarea { font: inherit; }
     [hidden] { display: none !important; }
+
+    button:focus-visible {
+      outline: 2px solid var(--pacific-blue);
+      outline-offset: 2px;
+    }
+
+    .sidebar button:focus-visible { outline-color: var(--vintage-lavender); }
 
     .sr-only {
       position: absolute;
@@ -68,12 +78,12 @@
     }
 
     .app {
-      width: min(1440px, 100%);
+      width: min(1500px, 100%);
       height: 100dvh;
       margin: 0 auto;
       padding: 18px;
       display: grid;
-      grid-template-columns: 330px minmax(0, 1fr);
+      grid-template-columns: clamp(280px, 26vw, 330px) minmax(0, 1fr);
       gap: 18px;
     }
 
@@ -446,88 +456,102 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 16px;
     }
 
+    .messages.is-empty .welcome { margin-block: auto; }
+
     .welcome {
       width: 100%;
-      max-width: 760px;
-      padding: 10px 0 20px;
+      max-width: 820px;
+      padding: 4px 0 8px;
     }
 
     .welcome .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0 0 8px;
       color: var(--ash-grey);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
+    .welcome .eyebrow::before {
+      content: "";
+      width: 17px;
+      height: 2px;
+      flex: none;
+      border-radius: 999px;
+      background: var(--pacific-blue);
+    }
+
     .welcome h2 {
+      max-width: 760px;
       margin: 0;
-      font-size: clamp(28px, 3.6vw, 40px);
-      line-height: 1.08;
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.1;
       letter-spacing: -0.035em;
     }
 
-    .welcome > p {
-      max-width: 620px;
-      margin: 12px 0 0;
-      color: var(--chat-muted);
-      font-size: 15.5px;
+    .welcome-copy {
+      max-width: 660px;
+      margin: 10px 0 0;
+      color: #d9cddd;
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
     .starters {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      margin-top: 22px;
-    }
-
-    .starter:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .starter {
-      padding: 12px 14px;
+      padding: 10px 12px;
       text-align: left;
       border: 1px solid var(--chat-line);
       border-radius: 14px;
-      background: rgba(244, 232, 193, 0.06);
+      background: rgba(244, 232, 193, 0.055);
       color: var(--chat-text);
       cursor: pointer;
-      transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
     }
 
     .starter:hover {
-      border-color: var(--ash-grey);
+      border-color: rgba(160, 193, 185, 0.68);
       background: rgba(160, 193, 185, 0.14);
       transform: translateY(-1px);
     }
+
+    .starter:active { transform: translateY(0); }
 
     .starter-mode {
       display: block;
       margin-bottom: 4px;
       color: var(--ash-grey);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
 
     .starter-text {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 650;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .welcome-note {
-      margin: 14px 0 0;
+      margin: 11px 0 0;
       color: var(--chat-muted);
-      font-size: 11.5px;
+      font-size: 10.5px;
     }
 
     .day-divider {
@@ -552,9 +576,9 @@
 
     .message-row {
       display: flex;
-      align-items: flex-end;
-      gap: 9px;
-      margin-bottom: 16px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .message-row.user { flex-direction: row-reverse; }
@@ -563,6 +587,7 @@
       width: 32px;
       height: 32px;
       flex: none;
+      margin-top: 1px;
       display: grid;
       place-items: center;
       border-radius: 11px;
@@ -606,10 +631,11 @@
 
     .message-body {
       min-width: 0;
-      max-width: min(660px, 78%);
+      max-width: min(700px, 86%);
     }
 
     .message-row.user .message-body {
+      max-width: min(560px, 78%);
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -618,8 +644,8 @@
     .message-meta {
       display: flex;
       align-items: baseline;
-      gap: 7px;
-      margin: 0 3px 4px;
+      gap: 8px;
+      margin: 0 4px 5px;
       color: var(--chat-muted);
       font-size: 11px;
     }
@@ -646,10 +672,10 @@
     }
 
     .bubble {
-      padding: 10px 14px;
-      border-radius: 15px;
+      padding: 11px 15px;
+      border-radius: 16px;
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.6;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
@@ -715,6 +741,199 @@
     .analysis-report-next {
       margin-top: 10px;
       white-space: pre-wrap;
+    }
+
+    .thinking-report {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--chat-line);
+      border-radius: 14px;
+      background: rgba(160, 193, 185, 0.075);
+      white-space: normal;
+    }
+
+    .thinking-report-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .thinking-report-title {
+      margin: 0;
+      color: var(--ash-grey);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .thinking-report-caption {
+      color: var(--chat-muted);
+      font-size: 10px;
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .report-summary-card {
+      min-width: 0;
+      padding: 10px 11px;
+      border: 1px solid var(--chat-line);
+      border-radius: 11px;
+      background: rgba(28, 16, 33, 0.38);
+    }
+
+    .report-summary-label {
+      margin: 0 0 7px;
+      color: var(--chat-muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .confidence-line,
+    .quality-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .confidence-pill,
+    .quality-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .confidence-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .confidence-high {
+      border: 1px solid rgba(160, 193, 185, 0.46);
+      background: rgba(160, 193, 185, 0.24);
+      color: #d3ebe4;
+    }
+
+    .confidence-medium {
+      border: 1px solid rgba(244, 232, 193, 0.38);
+      background: rgba(244, 232, 193, 0.16);
+      color: #f4e8c1;
+    }
+
+    .confidence-low {
+      border: 1px solid rgba(214, 145, 158, 0.42);
+      background: rgba(214, 145, 158, 0.16);
+      color: #f0c7ce;
+    }
+
+    .confidence-unknown {
+      border: 1px solid var(--chat-line);
+      background: rgba(160, 193, 185, 0.12);
+      color: var(--chat-muted);
+    }
+
+    .quality-score {
+      color: var(--chat-text);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quality-label {
+      border: 1px solid rgba(244, 232, 193, 0.18);
+      background: rgba(112, 105, 147, 0.46);
+      color: var(--pearl-beige);
+    }
+
+    .report-summary-note {
+      margin: 7px 0 0;
+      color: var(--report-value);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .report-summary-subnote {
+      margin: 4px 0 0;
+      color: var(--chat-muted);
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .report-section {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--chat-line);
+    }
+
+    .report-section-title {
+      margin: 0 0 4px;
+      color: var(--ash-grey);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .report-row {
+      display: grid;
+      grid-template-columns: minmax(128px, 0.36fr) minmax(0, 1fr);
+      gap: 10px;
+      padding: 5px 0;
+      align-items: start;
+    }
+
+    .report-row + .report-row {
+      border-top: 1px solid rgba(244, 232, 193, 0.07);
+    }
+
+    .report-row-label {
+      color: var(--chat-text);
+      font-size: 11.5px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .report-row-value {
+      margin: 0;
+      color: var(--report-value);
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .report-rubric {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--chat-line);
+      color: var(--chat-muted);
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+
+    .report-rubric strong {
+      color: var(--chat-text);
+      font-weight: 750;
     }
 
     .typing-bubble {
@@ -783,17 +1002,15 @@
 
     .mode-row {
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 9px;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-bottom: 8px;
     }
-
-    .mode-row::-webkit-scrollbar { display: none; }
 
     .mode-chip {
       flex: none;
-      padding: 5px 10px;
+      min-height: 32px;
+      padding: 6px 10px;
       border: 1px solid var(--chat-line);
       border-radius: 999px;
       background: transparent;
@@ -802,6 +1019,7 @@
       font-weight: 750;
       white-space: nowrap;
       cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
     }
 
     .mode-chip:hover {
@@ -809,10 +1027,12 @@
       color: var(--chat-text);
     }
 
-    .mode-chip.active {
-      border-color: var(--vintage-lavender);
-      background: rgba(112, 105, 147, 0.38);
-      color: var(--pearl-beige);
+    .mode-chip.active,
+    .mode-chip.active:hover {
+      border-color: var(--pearl-beige);
+      background: var(--pearl-beige);
+      color: var(--midnight-violet);
+      font-weight: 800;
     }
 
     .mode-chip:disabled {
@@ -820,14 +1040,23 @@
       cursor: wait;
     }
 
+    .mode-help {
+      min-height: 1.4em;
+      margin: 0 2px 9px;
+      color: var(--chat-muted);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
     .composer {
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      padding: 7px 7px 7px 13px;
+      padding: 8px 8px 8px 14px;
       border: 1px solid var(--chat-line);
-      border-radius: 16px;
+      border-radius: 17px;
       background: var(--chat-deep);
+      transition: border-color 120ms ease, box-shadow 120ms ease;
     }
 
     .composer:focus-within {
@@ -1016,7 +1245,8 @@
 
       .messages { padding: 16px 12px 8px; }
 
-      .message-body { max-width: 84%; }
+      .message-body { max-width: 88%; }
+      .message-row.user .message-body { max-width: 86%; }
 
       .avatar {
         width: 28px;
@@ -1026,15 +1256,30 @@
       }
 
       .bubble {
-        padding: 9px 12px;
+        padding: 10px 12px;
         font-size: 14.5px;
       }
 
-      .starters { grid-template-columns: 1fr; }
-      .welcome h2 { font-size: 30px; }
+      .welcome { padding: 4px 0 8px; }
+      .starters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
+      .starter { padding: 9px 10px; }
+      .welcome .eyebrow { font-size: 9.5px; letter-spacing: 0.1em; }
+      .welcome-copy { font-size: 13.5px; line-height: 1.5; }
+      .starter-text { font-size: 12px; }
+      .welcome-note { display: none; }
+
+      .thinking-report { padding: 10px 11px; }
+      .report-summary { grid-template-columns: 1fr; }
+      .report-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 6px 0;
+      }
 
       .composer-wrap { padding: 8px 10px 10px; }
       .mode-row { padding-bottom: 7px; }
+      .mode-chip { min-height: 34px; }
+      .mode-help { margin-bottom: 8px; font-size: 11px; }
       .composer { padding: 6px 6px 6px 11px; }
 
       .send {
@@ -1049,6 +1294,15 @@
         margin-top: 6px;
         font-size: 10px;
       }
+    }
+
+    @media (max-width: 400px) {
+      .mode-row { gap: 4px; }
+      .mode-chip { padding: 6px 7px; font-size: 11px; }
+    }
+
+    @media (max-height: 720px) {
+      .welcome-note { display: none; }
     }
 
     @media (hover: none) {
@@ -1116,7 +1370,7 @@
 
         <div class="chat-title">
           <h2 id="chat-title">New conversation</h2>
-          <p id="chat-subtitle">A second opinion that isn’t afraid to disagree.</p>
+          <p id="chat-subtitle">Weigh ideas, challenge reasoning, and catch what’s missing.</p>
         </div>
 
         <span id="chat-mode" class="mode-badge">Pros &amp; cons</span>
@@ -1127,13 +1381,14 @@
 
       <footer class="composer-wrap">
         <div class="mode-row" role="group" aria-label="Choose what Thunderfrog should do">
-          <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true">Pros &amp; cons</button>
-          <button type="button" class="mode-chip" data-mode="second-opinion" aria-pressed="false">Second opinion</button>
-          <button type="button" class="mode-chip" data-mode="analysis" aria-pressed="false">Analysis</button>
-          <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false">Challenge my assumptions</button>
-          <button type="button" class="mode-chip" data-mode="risks" aria-pressed="false">Risks</button>
-          <button type="button" class="mode-chip" data-mode="question" aria-pressed="false">Ask a question</button>
+          <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true" aria-describedby="mode-help">Pros &amp; cons</button>
+          <button type="button" class="mode-chip" data-mode="second-opinion" aria-pressed="false" aria-describedby="mode-help">Second opinion</button>
+          <button type="button" class="mode-chip" data-mode="analysis" aria-pressed="false" aria-describedby="mode-help">Analysis</button>
+          <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false" aria-describedby="mode-help">Challenge my assumptions</button>
+          <button type="button" class="mode-chip" data-mode="risks" aria-pressed="false" aria-describedby="mode-help">Risks</button>
+          <button type="button" class="mode-chip" data-mode="question" aria-pressed="false" aria-describedby="mode-help">Ask a question</button>
         </div>
+        <p id="mode-help" class="mode-help" aria-live="polite"></p>
 
         <form id="composer" class="composer">
           <label class="sr-only" for="message">Message Thunderfrog</label>
@@ -1183,55 +1438,66 @@
     const MODES = {
       'pros-cons': {
         label: 'Pros & cons',
+        help: 'Get a balanced look at what could work and what could go wrong.',
         placeholder: 'Describe an idea and I’ll give you both sides…',
       },
       'second-opinion': {
         label: 'Second opinion',
+        help: 'An honest agree, partly agree, or disagree — plus what you may have missed.',
         placeholder: 'Describe your idea and I’ll give you an honest second opinion…',
       },
       analysis: {
         label: 'Analysis',
-        placeholder: 'Describe a decision and I’ll analyze it and write a report…',
+        help: 'A clear verdict, four reasoning checks, and a Thinking report with confidence.',
+        placeholder: 'Describe a decision and I’ll analyze it with a Thinking report…',
       },
       challenge: {
         label: 'Challenge my assumptions',
+        help: 'Find hidden assumptions in your plan and one small test for each.',
         placeholder: 'Describe your plan and what you’re assuming will happen…',
       },
       risks: {
         label: 'Risks',
+        help: 'Spot realistic risks, who they affect, and how to reduce them.',
         placeholder: 'Describe the idea and who it could affect…',
       },
       question: {
         label: 'Ask a question',
+        help: 'Get a direct answer and a practical next step for your plan.',
         placeholder: 'Ask a question about planning, time, or what to do next…',
       },
     };
 
     const STARTERS = [
       {
-        mode: 'pros-cons',
-        label: 'Test an idea',
-        prompt: 'I want to start a weekend dog-walking service in my neighborhood.',
-      },
-      {
-        mode: 'second-opinion',
-        label: 'Get a second opinion',
-        prompt: 'I want to spend my savings on a used camera to start a photo business.',
+        mode: 'analysis',
+        label: 'Analysis',
+        prompt: 'Analyze my argument: school should start later.',
       },
       {
         mode: 'challenge',
-        label: 'Challenge a plan',
-        prompt: 'I plan to finish my science project in one weekend because I work best under pressure.',
+        label: 'Challenge assumptions',
+        prompt: 'Challenge my opinion about school uniforms.',
+      },
+      {
+        mode: 'pros-cons',
+        label: 'Pros & cons',
+        prompt: 'I want to start a weekend dog-walking service.',
+      },
+      {
+        mode: 'second-opinion',
+        label: 'Second opinion',
+        prompt: 'I want to spend my savings on a used camera.',
       },
       {
         mode: 'risks',
-        label: 'Spot the risks',
-        prompt: 'I want to lend my friend my expensive headphones for a school trip.',
+        label: 'Risks',
+        prompt: 'I want to lend my friend my expensive headphones.',
       },
       {
         mode: 'question',
         label: 'Ask a question',
-        prompt: 'How much time should I leave for a group project?',
+        prompt: 'What am I overlooking in this decision?',
       },
     ];
 
@@ -1244,6 +1510,7 @@
     const chatTitle = document.querySelector('#chat-title');
     const chatSubtitle = document.querySelector('#chat-subtitle');
     const chatMode = document.querySelector('#chat-mode');
+    const modeHelp = document.querySelector('#mode-help');
     const messagesBox = document.querySelector('#messages');
     const status = document.querySelector('#status');
     const composer = document.querySelector('#composer');
@@ -1423,6 +1690,7 @@
     }
 
     function renderComposer() {
+      const currentMode = MODES[mode] || MODES['pros-cons'];
       modeChips.forEach((chip) => {
         const active = chip.dataset.mode === mode;
         chip.classList.toggle('active', active);
@@ -1430,8 +1698,9 @@
         chip.disabled = busy;
       });
 
-      chatMode.textContent = MODES[mode].label;
-      messageInput.placeholder = MODES[mode].placeholder;
+      chatMode.textContent = currentMode.label;
+      modeHelp.textContent = currentMode.help;
+      messageInput.placeholder = currentMode.placeholder;
       sendButton.disabled = busy;
       sendLabel.textContent = busy ? 'Thinking…' : 'Send';
       composerHint.textContent = busy
@@ -1444,10 +1713,10 @@
       chatTitle.textContent = conversation ? conversation.title : 'New conversation';
       chatSubtitle.textContent = conversation
         ? `${conversation.messages.length} message${conversation.messages.length === 1 ? '' : 's'} · Saved on this computer`
-        : 'A second opinion that isn’t afraid to disagree.';
+        : 'Weigh ideas, challenge reasoning, and catch what’s missing.';
       document.title = conversation
         ? `${conversation.title} — Thunderfrog`
-        : 'Thunderfrog — a second opinion that disagrees';
+        : 'Thunderfrog — test your thinking before you commit';
     }
 
     function renderSidebar() {
@@ -1550,7 +1819,219 @@
       ['improvement', 'Improvement', 'How the argument could be strengthened'],
     ];
 
+    const QUALITY_LABELS = {
+      1: 'Unsupported',
+      2: 'Weak',
+      3: 'Mixed',
+      4: 'Mostly strong',
+      5: 'Strong',
+    };
+
+    function parseThinkingReportLines(lines) {
+      const rows = new Map();
+      let lastRow = -1;
+      const pattern =
+        /^\s*(?:(?:[-*•]|\d+[.)])\s+)?(?:\*\*)?(Confidence|Reasoning quality(?: score)?|Strengths|Weaknesses|Hidden assumptions|Logical reasoning|Alternative perspectives|Suggestions|What supports it|What is missing|What could change it)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)\s*$/i;
+
+      lines.forEach((line, index) => {
+        const match = pattern.exec(line);
+        if (!match) return;
+        const key = match[1].toLowerCase().replace(/\s+score$/, '');
+        const value = match[2].replace(/\*\*/g, '').trim();
+        if (!rows.has(key)) rows.set(key, value);
+        lastRow = index;
+      });
+
+      return { rows, lastRow };
+    }
+
+    function parseConfidence(value) {
+      const match = /^\s*(High|Medium|Low)\b\s*(?:[—–:,-]\s*)?(.*)$/i.exec(value);
+      if (!match) return null;
+      const level = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+      const reason = match[2]
+        .replace(/^confidence\b\s*(?:[—–:,-]\s*)?/i, '')
+        .trim();
+      return { level, reason };
+    }
+
+    function parseQuality(value) {
+      const match = /^\s*(\d(?:\.\d+)?)\s*\/\s*5\b\s*(.*)$/i.exec(value);
+      if (!match) return null;
+      const score = Number(match[1]);
+      if (!Number.isFinite(score) || score < 1 || score > 5) return null;
+      const rating = QUALITY_LABELS[Math.max(1, Math.min(5, Math.round(score)))];
+      let reason = match[2].trim();
+      reason = reason.replace(
+        /^\(\s*(?:strong|mostly strong|mixed|weak|unsupported)\s*\)\s*/i,
+        ''
+      );
+      reason = reason.replace(/^(?:strong|mostly strong|mixed|weak|unsupported)\s*[—–:,-]\s*/i, '');
+      reason = reason.replace(/^[—–:,-]\s*/, '').trim();
+      return { score: `${match[1]}/5`, rating, reason };
+    }
+
+    function renderThinkingReport(bubble, text) {
+      const marker =
+        /(?:^|\n)[ \t]*(?:#+\s*)?(?:\*\*)?Thinking report(?:\*\*)?[ \t]*:?[ \t]*(?:\n|$)/i.exec(text);
+      if (!marker) return false;
+
+      const before = text.slice(0, marker.index).trim();
+      const afterMarker = text.slice(marker.index + marker[0].length);
+      const lines = afterMarker.split('\n');
+      const { rows, lastRow } = parseThinkingReportLines(lines);
+      if (rows.size < 4) return false;
+
+      if (before) bubble.append(document.createTextNode(before));
+
+      const report = document.createElement('div');
+      report.className = 'thinking-report';
+      report.setAttribute('role', 'group');
+      report.setAttribute('aria-label', 'Thinking report');
+
+      const head = document.createElement('div');
+      head.className = 'thinking-report-head';
+      const title = document.createElement('p');
+      title.className = 'thinking-report-title';
+      title.textContent = 'Thinking report';
+      const caption = document.createElement('span');
+      caption.className = 'thinking-report-caption';
+      caption.textContent = 'Structured reasoning check';
+      head.append(title, caption);
+
+      const summary = document.createElement('div');
+      summary.className = 'report-summary';
+
+      const confidenceCard = document.createElement('div');
+      confidenceCard.className = 'report-summary-card';
+      const confidenceTitle = document.createElement('p');
+      confidenceTitle.className = 'report-summary-label';
+      confidenceTitle.textContent = 'Confidence';
+      const confidenceLine = document.createElement('div');
+      confidenceLine.className = 'confidence-line';
+      const confidencePill = document.createElement('span');
+      const confidenceValue = rows.get('confidence');
+      const confidence = confidenceValue ? parseConfidence(confidenceValue) : null;
+      confidencePill.className = confidence
+        ? `confidence-pill confidence-${confidence.level.toLowerCase()}`
+        : 'confidence-pill confidence-unknown';
+      confidencePill.textContent = confidence ? confidence.level : 'Not stated';
+      confidenceLine.append(confidencePill);
+      const confidenceNote = document.createElement('p');
+      confidenceNote.className = 'report-summary-note';
+      confidenceNote.textContent = confidence
+        ? confidence.reason || 'No reason given.'
+        : confidenceValue || 'No confidence level was given.';
+      const confidenceSubnote = document.createElement('p');
+      confidenceSubnote.className = 'report-summary-subnote';
+      confidenceSubnote.textContent = 'Judgment based on the facts given, not a percentage.';
+      confidenceCard.append(
+        confidenceTitle,
+        confidenceLine,
+        confidenceNote,
+        confidenceSubnote
+      );
+
+      const qualityCard = document.createElement('div');
+      qualityCard.className = 'report-summary-card';
+      const qualityTitle = document.createElement('p');
+      qualityTitle.className = 'report-summary-label';
+      qualityTitle.textContent = 'Reasoning quality';
+      const qualityLine = document.createElement('div');
+      qualityLine.className = 'quality-line';
+      const qualityScore = document.createElement('span');
+      qualityScore.className = 'quality-score';
+      const qualityLabel = document.createElement('span');
+      qualityLabel.className = 'quality-label';
+      const qualityValue = rows.get('reasoning quality');
+      const quality = qualityValue ? parseQuality(qualityValue) : null;
+      qualityScore.textContent = quality ? quality.score : '—/5';
+      qualityLabel.textContent = quality ? quality.rating : 'Not scored';
+      qualityLine.append(qualityScore, qualityLabel);
+      const qualityNote = document.createElement('p');
+      qualityNote.className = 'report-summary-note';
+      qualityNote.textContent = quality
+        ? quality.reason || 'No reason given.'
+        : qualityValue || 'No score was given.';
+      const qualitySubnote = document.createElement('p');
+      qualitySubnote.className = 'report-summary-subnote';
+      qualitySubnote.textContent = 'Rubric-based judgment, not a scientific measurement.';
+      qualityCard.append(
+        qualityTitle,
+        qualityLine,
+        qualityNote,
+        qualitySubnote
+      );
+
+      summary.append(confidenceCard, qualityCard);
+      report.append(head, summary);
+
+      function appendReportSection(sectionTitle, fields) {
+        const section = document.createElement('div');
+        section.className = 'report-section';
+        const heading = document.createElement('p');
+        heading.className = 'report-section-title';
+        heading.textContent = sectionTitle;
+        section.append(heading);
+
+        fields.forEach(([key, label]) => {
+          const row = document.createElement('div');
+          row.className = 'report-row';
+
+          const labelNode = document.createElement('span');
+          labelNode.className = 'report-row-label';
+          labelNode.textContent = label;
+
+          const valueNode = document.createElement('p');
+          valueNode.className = 'report-row-value';
+          const value = rows.get(key);
+          valueNode.textContent = value && value.trim() ? value.trim() : 'Not stated.';
+
+          row.append(labelNode, valueNode);
+          section.append(row);
+        });
+
+        report.append(section);
+      }
+
+      appendReportSection('Confidence check', [
+        ['what supports it', 'What supports it'],
+        ['what is missing', 'What is missing'],
+        ['what could change it', 'What could change it'],
+      ]);
+      appendReportSection('Reasoning breakdown', [
+        ['strengths', 'Strengths'],
+        ['weaknesses', 'Weaknesses'],
+        ['hidden assumptions', 'Hidden assumptions'],
+        ['logical reasoning', 'Logical reasoning'],
+        ['alternative perspectives', 'Alternative perspectives'],
+        ['suggestions', 'Suggestions'],
+      ]);
+
+      const rubric = document.createElement('p');
+      rubric.className = 'report-rubric';
+      const rubricHeading = document.createElement('strong');
+      rubricHeading.textContent = 'Scoring rubric: ';
+      rubric.append(
+        rubricHeading,
+        '5 Strong · 4 Mostly strong · 3 Mixed · 2 Weak · 1 Unsupported. Confidence uses High, Medium, or Low based on the facts given.'
+      );
+      report.append(rubric);
+      bubble.append(report);
+
+      const after = lines.slice(lastRow + 1).join('\n').trim();
+      if (after) {
+        const next = document.createElement('div');
+        next.className = 'analysis-report-next';
+        next.textContent = after;
+        bubble.append(next);
+      }
+      return true;
+    }
+
     function renderMessageText(bubble, text) {
+      if (renderThinkingReport(bubble, text)) return;
+
       const marker = /(?:^|\n)[ \t]*Analysis report[ \t]*:?[ \t]*(?:\n|$)/i.exec(text);
       if (!marker) {
         bubble.textContent = text;
@@ -1737,11 +2218,12 @@
       eyebrow.textContent = 'A second opinion that isn’t afraid to disagree';
 
       const heading = document.createElement('h2');
-      heading.textContent = 'What are you thinking about?';
+      heading.textContent = 'Test your thinking before you commit.';
 
       const copy = document.createElement('p');
+      copy.className = 'welcome-copy';
       copy.textContent =
-        'Describe an idea or ask a question. Thunderfrog will give you an honest second opinion, show both sides, challenge weak spots, and name the risks before you commit.';
+        'Thunderfrog helps you weigh an idea, challenge weak reasoning, and spot what you’re overlooking. It agrees when your reasoning is strong — and tells you when it isn’t sure.';
 
       const starters = document.createElement('div');
       starters.className = 'starters';
@@ -1773,7 +2255,8 @@
 
       const note = document.createElement('p');
       note.className = 'welcome-note';
-      note.textContent = 'Your conversations are saved on this computer only for now.';
+      note.textContent =
+        'Click an example to load it into that mode. Conversations save on this computer only.';
 
       wrap.append(eyebrow, heading, copy, starters, note);
       return wrap;
@@ -1998,7 +2481,6 @@
     renderSoundControls();
     renderAll();
     resizeComposer();
-    scrollToBottom();
     if (!activeId) messageInput.focus();
   </script>
 </body>
