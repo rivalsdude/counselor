@@ -105,7 +105,7 @@ function newId(prefix = 'id') {
 }
 
 function validMode(value) {
-  return MODE_KEYS.has(value) ? value : 'pros-cons';
+  return MODE_KEYS.has(value) ? value : 'question';
 }
 
 function isoOrNow(value) {
@@ -275,7 +275,7 @@ export function listConversations() {
   return sortConversations(samples);
 }
 
-export function addMessage({ conversationId, role, text, mode = 'pros-cons', createdAt } = {}) {
+export function addMessage({ conversationId, role, text, mode = 'question', createdAt } = {}) {
   const clean = String(text || '').trim();
   if (!clean) return null;
 

@@ -76,7 +76,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       const message = String(payload.message || '').trim();
-      const mode = String(payload.mode || 'pros-cons');
+      const mode = String(payload.mode || 'question');
       const history = Array.isArray(payload.history) ? payload.history : [];
       if (!message) {
         return sendJson(res, 400, { error: { message: 'Please type an idea or question first.' } });

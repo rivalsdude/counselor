@@ -24,7 +24,7 @@ module.exports = async function handler(req, res) {
 
   const payload = bodyOf(req);
   const message = String(payload.message || '').trim();
-  const mode = String(payload.mode || 'pros-cons');
+  const mode = String(payload.mode || 'question');
   const history = Array.isArray(payload.history) ? payload.history : [];
 
   if (!message) {

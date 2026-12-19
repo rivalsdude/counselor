@@ -1373,7 +1373,7 @@
           <p id="chat-subtitle">Weigh ideas, challenge reasoning, and catch what’s missing.</p>
         </div>
 
-        <span id="chat-mode" class="mode-badge">Pros &amp; cons</span>
+        <span id="chat-mode" class="mode-badge">Ask a question</span>
       </header>
 
       <section id="messages" class="messages" role="log" aria-label="Conversation"></section>
@@ -1381,12 +1381,12 @@
 
       <footer class="composer-wrap">
         <div class="mode-row" role="group" aria-label="Choose what Thunderfrog should do">
-          <button type="button" class="mode-chip active" data-mode="pros-cons" aria-pressed="true" aria-describedby="mode-help">Pros &amp; cons</button>
+          <button type="button" class="mode-chip" data-mode="pros-cons" aria-pressed="false" aria-describedby="mode-help">Pros &amp; cons</button>
           <button type="button" class="mode-chip" data-mode="second-opinion" aria-pressed="false" aria-describedby="mode-help">Second opinion</button>
           <button type="button" class="mode-chip" data-mode="analysis" aria-pressed="false" aria-describedby="mode-help">Analysis</button>
           <button type="button" class="mode-chip" data-mode="challenge" aria-pressed="false" aria-describedby="mode-help">Challenge my assumptions</button>
           <button type="button" class="mode-chip" data-mode="risks" aria-pressed="false" aria-describedby="mode-help">Risks</button>
-          <button type="button" class="mode-chip" data-mode="question" aria-pressed="false" aria-describedby="mode-help">Ask a question</button>
+          <button type="button" class="mode-chip active" data-mode="question" aria-pressed="true" aria-describedby="mode-help">Ask a question</button>
         </div>
         <p id="mode-help" class="mode-help" aria-live="polite"></p>
 
@@ -1396,7 +1396,7 @@
             id="message"
             name="message"
             rows="1"
-            placeholder="Describe an idea or ask a question…"
+            placeholder="Ask a question about planning, time, or what to do next…"
             required
           ></textarea>
           <button type="submit" id="send" class="send">
@@ -1448,8 +1448,8 @@
       },
       analysis: {
         label: 'Analysis',
-        help: 'A clear verdict, four reasoning checks, and a Thinking report with confidence.',
-        placeholder: 'Describe a decision and I’ll analyze it with a Thinking report…',
+        help: 'A clear verdict, four checks, and a Thinking report when reasoning is given.',
+        placeholder: 'Share a claim and your reasoning for a Thinking report…',
       },
       challenge: {
         label: 'Challenge my assumptions',
@@ -1548,7 +1548,7 @@
 
     let conversations = listConversations();
     let activeId = null;
-    let mode = 'pros-cons';
+    let mode = 'question';
     let busy = false;
     let pendingConversationId = null;
     let error = null;
@@ -1690,7 +1690,7 @@
     }
 
     function renderComposer() {
-      const currentMode = MODES[mode] || MODES['pros-cons'];
+      const currentMode = MODES[mode] || MODES.question;
       modeChips.forEach((chip) => {
         const active = chip.dataset.mode === mode;
         chip.classList.toggle('active', active);
@@ -1762,7 +1762,7 @@
 
         const modeLabel = document.createElement('span');
         modeLabel.className = 'conversation-mode';
-        modeLabel.textContent = (MODES[conversation.mode] || MODES['pros-cons']).label;
+        modeLabel.textContent = (MODES[conversation.mode] || MODES.question).label;
 
         const time = document.createElement('span');
         time.className = 'conversation-time';
@@ -1831,12 +1831,16 @@
       const rows = new Map();
       let lastRow = -1;
       const pattern =
-        /^\s*(?:(?:[-*•]|\d+[.)])\s+)?(?:\*\*)?(Confidence|Reasoning quality(?: score)?|Strengths|Weaknesses|Hidden assumptions|Logical reasoning|Alternative perspectives|Suggestions|What supports it|What is missing|What could change it)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)\s*$/i;
+        /^\s*(?:(?:[-*•]|\d+[.)])\s+)?(?:\*\*)?(Confidence|Reasoning quality(?: score)?|Claim|Reasoning|Evidence evaluation|Evidence|Strengths|Weaknesses|Hidden assumptions|Counterargument|Logical fallacy(?: check)?|Logical reasoning|Alternative perspectives|Suggestions(?: for improvement)?|What supports it|What is missing|What could change it)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)\s*$/i;
 
       lines.forEach((line, index) => {
         const match = pattern.exec(line);
         if (!match) return;
-        const key = match[1].toLowerCase().replace(/\s+score$/, '');
+        const key = match[1]
+          .toLowerCase()
+          .replace(/\s+score$/, '')
+          .replace(/\s+for improvement$/, '')
+          .replace(/^logical fallacy$/, 'logical fallacy check');
         const value = match[2].replace(/\*\*/g, '').trim();
         if (!rows.has(key)) rows.set(key, value);
         lastRow = index;
@@ -1856,19 +1860,32 @@
     }
 
     function parseQuality(value) {
+      const unscored = /^\s*(?:Not scored|Unscored|N\/A)\b\s*(?:[—–:,-]\s*)?(.*)$/i.exec(value);
+      if (unscored) {
+        return {
+          score: '—/5',
+          rating: 'Not scored',
+          reason: unscored[1].replace(/^not scored\b\s*/i, '').trim(),
+          scored: false,
+        };
+      }
       const match = /^\s*(\d(?:\.\d+)?)\s*\/\s*5\b\s*(.*)$/i.exec(value);
       if (!match) return null;
       const score = Number(match[1]);
       if (!Number.isFinite(score) || score < 1 || score > 5) return null;
       const rating = QUALITY_LABELS[Math.max(1, Math.min(5, Math.round(score)))];
       let reason = match[2].trim();
+      reason = reason.replace(/^[—–:,-]\s*/, '');
       reason = reason.replace(
-        /^\(\s*(?:strong|mostly strong|mixed|weak|unsupported)\s*\)\s*/i,
+        /^\(\s*(?:strong|mostly strong|mixed|weak|unsupported)\s*\)\s*[—–:,-]?\s*/i,
         ''
       );
-      reason = reason.replace(/^(?:strong|mostly strong|mixed|weak|unsupported)\s*[—–:,-]\s*/i, '');
+      reason = reason.replace(
+        /^(?:strong|mostly strong|mixed|weak|unsupported)\b\s*[—–:,-]?\s*/i,
+        ''
+      );
       reason = reason.replace(/^[—–:,-]\s*/, '').trim();
-      return { score: `${match[1]}/5`, rating, reason };
+      return { score: `${match[1]}/5`, rating, reason, scored: true };
     }
 
     function renderThinkingReport(bubble, text) {
@@ -1955,7 +1972,9 @@
         : qualityValue || 'No score was given.';
       const qualitySubnote = document.createElement('p');
       qualitySubnote.className = 'report-summary-subnote';
-      qualitySubnote.textContent = 'Rubric-based judgment, not a scientific measurement.';
+      qualitySubnote.textContent = quality && quality.scored === false
+        ? 'Score withheld until reasoning is provided.'
+        : 'Rubric-based judgment, not a scientific measurement.';
       qualityCard.append(
         qualityTitle,
         qualityLine,
@@ -1994,19 +2013,49 @@
         report.append(section);
       }
 
+      const usesNewReport = [
+        'claim',
+        'reasoning',
+        'evidence',
+        'evidence evaluation',
+        'counterargument',
+        'logical fallacy check',
+      ].some((key) => rows.has(key));
+
+      if (usesNewReport) {
+        appendReportSection('What you argued', [
+          ['claim', 'Claim'],
+          ['reasoning', 'Reasoning'],
+          ['evidence', 'Evidence'],
+        ]);
+      }
+
       appendReportSection('Confidence check', [
         ['what supports it', 'What supports it'],
         ['what is missing', 'What is missing'],
         ['what could change it', 'What could change it'],
       ]);
-      appendReportSection('Reasoning breakdown', [
-        ['strengths', 'Strengths'],
-        ['weaknesses', 'Weaknesses'],
-        ['hidden assumptions', 'Hidden assumptions'],
-        ['logical reasoning', 'Logical reasoning'],
-        ['alternative perspectives', 'Alternative perspectives'],
-        ['suggestions', 'Suggestions'],
-      ]);
+
+      if (usesNewReport) {
+        appendReportSection('Reasoning breakdown', [
+          ['strengths', 'Strengths'],
+          ['weaknesses', 'Weaknesses'],
+          ['hidden assumptions', 'Hidden assumptions'],
+          ['evidence evaluation', 'Evidence evaluation'],
+          ['counterargument', 'Counterargument'],
+          ['logical fallacy check', 'Logical fallacy check'],
+          ['suggestions', 'Suggestions for improvement'],
+        ]);
+      } else {
+        appendReportSection('Reasoning breakdown', [
+          ['strengths', 'Strengths'],
+          ['weaknesses', 'Weaknesses'],
+          ['hidden assumptions', 'Hidden assumptions'],
+          ['logical reasoning', 'Logical reasoning'],
+          ['alternative perspectives', 'Alternative perspectives'],
+          ['suggestions', 'Suggestions'],
+        ]);
+      }
 
       const rubric = document.createElement('p');
       rubric.className = 'report-rubric';
@@ -2014,7 +2063,7 @@
       rubricHeading.textContent = 'Scoring rubric: ';
       rubric.append(
         rubricHeading,
-        '5 Strong · 4 Mostly strong · 3 Mixed · 2 Weak · 1 Unsupported. Confidence uses High, Medium, or Low based on the facts given.'
+        '5 Strong · 4 Mostly strong · 3 Mixed · 2 Weak · 1 Unsupported. Scores use only the reasoning given. Confidence uses High, Medium, or Low based on the facts given.'
       );
       report.append(rubric);
       bubble.append(report);
@@ -2134,7 +2183,7 @@
       if (message.role === 'assistant') {
         const modeTag = document.createElement('span');
         modeTag.className = 'message-mode';
-        modeTag.textContent = (MODES[message.mode] || MODES['pros-cons']).label;
+        modeTag.textContent = (MODES[message.mode] || MODES.question).label;
         meta.append(modeTag);
       }
 
@@ -2324,7 +2373,7 @@
 
     function newChat() {
       activeId = null;
-      mode = 'pros-cons';
+      mode = 'question';
       error = null;
       messageInput.value = '';
       resizeComposer();
